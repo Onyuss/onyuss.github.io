@@ -1,5 +1,8 @@
 {
-  "open": false,
-  "group": "",
-  "games": ["nullsignal", "pushjong"]
+  "open": true,
+  "group": "https://groups.google.com/g/sonyus",
+  "games": [
+    "rushology",
+    "pushjong"
+  ]
 }
