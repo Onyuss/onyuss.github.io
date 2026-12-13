@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- "Become a tester" page. The apps (Gravity Arrows js/grow.js, Lumivo js/app.js) link here and show their
+     card only while test/config.json says open: true. A game may be listed only if its closed-test track in
+     Play Console uses the Google Group; tracks that use an e-mail list would turn these visitors away. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Try our new games first</title>
+<style>
+  :root { --bg: #111114; --card: #1c1c21; --text: #f2f2f5; --muted: #a3a3ae; --accent: #f5a524; --ink: #1b1200; --line: #303038; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  .lang { display: flex; justify-content: flex-end; gap: 4px; }
+  .lang button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 14px; padding: 8px 10px; border-radius: 10px; }
+  .lang button[aria-pressed=true] { color: var(--text); background: var(--card); }
+  h1 { margin: 10px 0 6px; font-size: 28px; line-height: 1.2; }
+  .lead { margin: 0 0 24px; color: var(--muted); }
+  .step { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+  h2 { margin: 0 0 6px; font-size: 17px; }
+  .step p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+  .step p:last-child { margin-bottom: 0; }
+  a.btn { display: inline-block; padding: 11px 16px; border-radius: 12px; background: var(--accent); color: var(--ink); font-weight: 700; text-decoration: none; text-align: center; }
+  a.btn.alt { background: none; color: var(--text); border: 1px solid var(--line); }
+  .game { padding: 14px 0; border-top: 1px solid var(--line); }
+  .game .who { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+  .game img { width: 52px; height: 52px; border-radius: 12px; flex: none; }
+  .game small { display: block; color: var(--muted); font-size: 14px; line-height: 1.35; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .two a.btn { padding: 11px 8px; font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="lang"><button data-l="en">English</button><button data-l="tr">Türkçe</button></div>
+  <h1 id="title"></h1>
+  <p class="lead" id="lead"></p>
+  <div id="steps"></div>
+</main>
+<script>
+  const GAMES = {
+    nullsignal: { pkg: 'com.onyuss.nullsignal', name: 'Null Signal', en: 'A hacker story with a real terminal and Python', tr: 'Gerçek terminal ve Python ile bir hacker hikâyesi' },
+    pushjong: { pkg: 'com.onyuss.pushjong', name: 'Pushjong', en: 'Push a mahjong tile in, one falls out', tr: 'Bir mahjong taşı it, bir taş düşsün' },
+    tanglerace: { pkg: 'com.onyuss.tanglerace', name: 'Tangle Race', en: 'Untangle the arrows before your rival', tr: 'Okları rakibinden önce çöz' },
+    digitduel: { pkg: 'com.onyuss.digitduel', name: 'Digit Duel', en: 'Crack the secret number', tr: 'Gizli sayıyı bul' },
+    flakline: { pkg: 'com.onyuss.flakline', name: 'Flak Line', en: 'Anti-aircraft action', tr: 'Uçaksavar aksiyonu' },
+  };
+  const TXT = {
+    en: {
+      title: 'Try our new games first', lead: 'These games are not public yet. Play them free, before anyone else, and tell us what to fix.',
+      s1: '1. Join the test group', p1: 'It is a Google Group. Use the Google account you use in the Play Store on your phone.', b1: 'Join the group',
+      s2: '2. Pick your games', p2: 'Tap “Become a tester” first, then install. If the game does not show up, wait a few minutes and try again.', become: 'Become a tester', install: 'Install',
+      s3: '3. Stay for 14 days', p3: 'Google asks new games for 12 testers who stay for 14 days. Please don’t leave the test before that, and play a few minutes now and then.',
+      s4: 'Found a problem?', p4: 'Open the game’s page in the Play Store and send private feedback. Only we can read it.',
+      closed: 'No open tests right now', closedLead: 'Thanks for stopping by! Please check again later.',
+    },
+    tr: {
+      title: 'Yeni oyunlarımızı ilk sen dene', lead: 'Bu oyunlar henüz yayında değil. Herkesten önce ücretsiz oyna, neyi düzeltelim bize söyle.',
+      s1: '1. Test grubuna katıl', p1: 'Bu bir Google Grubu. Telefonunda Play Store’da kullandığın Google hesabıyla katıl.', b1: 'Gruba katıl',
+      s2: '2. Oyunlarını seç', p2: 'Önce “Testçi ol”a dokun, sonra yükle. Oyun görünmezse birkaç dakika bekleyip tekrar dene.', become: 'Testçi ol', install: 'Yükle',
+      s3: '3. 14 gün kal', p3: 'Google yeni oyunlardan, 14 gün boyunca testte kalan 12 kişi istiyor. Lütfen daha önce testten çıkma ve ara sıra birkaç dakika oyna.',
+      s4: 'Bir sorun mu buldun?', p4: 'Play Store’da oyunun sayfasını açıp özel geri bildirim gönder. Onu sadece biz okuruz.',
+      closed: 'Şu an açık test yok', closedLead: 'Uğradığın için teşekkürler! Daha sonra tekrar bakabilirsin.',
+    },
+  };
+  const $ = (id) => document.getElementById(id);
+  let lang = (new URLSearchParams(location.search).get('l') || navigator.language || 'en').slice(0, 2) === 'tr' ? 'tr' : 'en';
+  let cfg = null;
+  const link = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}" target="_blank" rel="noopener">${text}</a>`;
+  function draw() {
+    const t = TXT[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === lang));
+    if (!cfg) return;
+    const games = (cfg.games || []).filter((g) => GAMES[g]);
+    const open = cfg.open && /^https:\/\/groups\.google\.com\//.test(cfg.group) && games.length;
+    document.title = open ? t.title : t.closed;
+    $('title').textContent = open ? t.title : t.closed;
+    $('lead').textContent = open ? t.lead : t.closedLead;
+    $('steps').innerHTML = !open ? '' : `
+      <div class="step"><h2>${t.s1}</h2><p>${t.p1}</p>${link(cfg.group, t.b1)}</div>
+      <div class="step"><h2>${t.s2}</h2><p>${t.p2}</p>${games.map((k) => { const g = GAMES[k]; return `
+        <div class="game"><div class="who"><img src="img/${k}.webp" alt=""><div><b>${g.name}</b><small>${g[lang]}</small></div></div>
+        <div class="two">${link(`https://play.google.com/apps/testing/${g.pkg}`, t.become)}${link(`https://play.google.com/store/apps/details?id=${g.pkg}`, t.install, 'alt')}</div></div>`; }).join('')}</div>
+      <div class="step"><h2>${t.s3}</h2><p>${t.p3}</p></div>
+      <div class="step"><h2>${t.s4}</h2><p>${t.p4}</p></div>`;
+  }
+  document.querySelector('.lang').onclick = (e) => { if (e.target.dataset.l) { lang = e.target.dataset.l; draw(); } };
+  draw();
+  fetch('config.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({ open: false })).then((c) => { cfg = c; draw(); });
+</script>
+</body>
+</html>
