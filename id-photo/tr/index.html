@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ücretsiz vesikalık ve biyometrik fotoğraf yapma – üyelik yok</title>
+<meta name="description" content="Tarayıcında biyometrik, vesikalık, pasaport ve vize fotoğrafı hazırla. 68 ülke için doğru ölçü, düz arka plan, baskı sayfası veya PDF. Ücretsiz; fotoğrafın cihazından çıkmaz.">
+<link rel="canonical" href="https://onyuss.github.io/id-photo/tr/">
+<link rel="alternate" hreflang="en" href="https://onyuss.github.io/id-photo/">
+<link rel="alternate" hreflang="tr" href="https://onyuss.github.io/id-photo/tr/">
+<link rel="alternate" hreflang="es" href="https://onyuss.github.io/id-photo/es/">
+<link rel="alternate" hreflang="pt" href="https://onyuss.github.io/id-photo/pt/">
+<link rel="alternate" hreflang="id" href="https://onyuss.github.io/id-photo/id/">
+<link rel="alternate" hreflang="hi" href="https://onyuss.github.io/id-photo/hi/">
+<link rel="alternate" hreflang="x-default" href="https://onyuss.github.io/id-photo/">
+<meta property="og:title" content="Ücretsiz vesikalık ve biyometrik fotoğraf yapma – üyelik yok">
+<meta property="og:description" content="Tarayıcında biyometrik, vesikalık, pasaport ve vize fotoğrafı hazırla. 68 ülke için doğru ölçü, düz arka plan, baskı sayfası veya PDF. Ücretsiz; fotoğrafın cihazından çıkmaz.">
+<meta property="og:image" content="https://onyuss.github.io/id-photo/app/icon.png">
+<meta property="og:url" content="https://onyuss.github.io/id-photo/tr/">
+<link rel="icon" href="/id-photo/app/icon.png">
+<link rel="stylesheet" href="/id-photo/app/style.css?v=6de3230d">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Vesikalık ve biyometrik fotoğraf yap","url":"https://onyuss.github.io/id-photo/tr/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"tr","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Fotoğrafım kabul edilir mi?","acceptedAnswer":{"@type":"Answer","text":"Bunu yalnızca başvurduğun kurum söyleyebilir. Araç en sık ret sebeplerini kontrol eder; ama bazı kurumlar fotoğrafçıda veya yeni çekilmiş fotoğraf ister, bazı ülkeler arka planı değiştirilmiş fotoğrafı kabul etmez. Önce ülkenin kurallarına bak."}},{"@type":"Question","name":"Biyometrik fotoğraf kaça kaç?","acceptedAnswer":{"@type":"Answer","text":"Türkiye'de pasaport, kimlik kartı ve ehliyet için 50 × 60 mm, beyaz arka plan."}},{"@type":"Question","name":"Gerçekten ücretsiz mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. Filigran yok, üyelik yok, sonunda ödeme çıkmaz."}},{"@type":"Question","name":"Fotoğrafım nereye gidiyor?","acceptedAnswer":{"@type":"Answer","text":"Hiçbir yere. Yüz kontrolü de arka plan da tarayıcının içinde yapılır."}},{"@type":"Question","name":"Doğru ölçüde nasıl bastırırım?","acceptedAnswer":{"@type":"Answer","text":"“Sayfaya sığdır” değil, %100 (gerçek boyut) seç. Sayfada cetvelle ölçebileceğin 10 mm'lik bir çizgi var."}}]}]</script>
+<!-- the app's code looks for its models next to the page -->
+<base href="/id-photo/app/">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Vesikalık ve biyometrik fotoğraf yap</h1>
+    <p class="lead">Bir fotoğraf seç. Kontrol edilsin, doğru ölçüye kırpılsın, arka planı düz olsun. Ücretsiz, üyelik yok.</p>
+    <p class="private">🔒 Her şey tarayıcında yapılır. Fotoğrafın hiçbir yere yüklenmez.</p>
+  </header>
+  <section id="idSheet" class="tool">
+    <div class="sheet">
+      <div id="idPickStep">
+        <label class="id-label" for="idCountry" data-i18n="idChoose">Belge, ülke veya ölçü</label>
+        <select id="idCountry" class="id-select"></select>
+        <p id="idSpec" class="id-spec"></p>
+        <ul class="id-tips">
+          <li data-i18n="idTip1">Düz bir duvarın önünde, yüzün pencereye dönük dur</li>
+          <li data-i18n="idTip2">Kameraya düz bak, yüzün ifadesiz, ağzın kapalı olsun</li>
+          <li data-i18n="idTip3">Gözlük, şapka ya da yüze düşen saç olmasın</li>
+          <li data-i18n="idTip4">Başının üstünde boşluk kalsın, omuzların görünsün</li>
+        </ul>
+        <button id="idTake" class="big-btn" data-i18n="idTake">Fotoğraf çek</button>
+        <button id="idChoose" class="ghost-btn" data-i18n="idChooseBtn">Fotoğraf seç</button>
+        <p class="id-note" data-i18n="idNote">Lumivo fotoğrafı kontrol edip ölçüsüne getirir, ama kurumlar daha sıkı olabilir. Başvuracağın yerin kurallarına göz at.</p>
+      </div>
+      
+      <p class="first" id="firstNote">İlk fotoğrafta araç yüklendiği için birkaç saniye fazla sürer (yaklaşık 8 MB).</p>
+      <div id="idResultStep" hidden>
+        <p id="idVerdict" class="id-verdict"></p>
+        <div class="id-preview-wrap"><canvas id="idPreview"></canvas></div>
+        <label class="id-guides"><input type="checkbox" id="idGuides"> <span data-i18n="idGuides">Baş ölçüsü çizgilerini göster</span> · <span id="idSizeNote"></span></label>
+        <ul id="idChecks" class="id-checks"></ul>
+        <button id="idSave" class="big-btn" data-i18n="idSave">Fotoğrafı kaydet</button>
+        <div id="idPrintBox" class="id-print" hidden>
+          <h3 data-i18n="idPrintTitle">Baskı</h3>
+          <div class="id-grid">
+            <label><span data-i18n="idPaper">Kâğıt</span><select id="idPaper" class="id-select"></select></label>
+            <label><span data-i18n="idCopies">Kopya</span><select id="idCopies" class="id-select"></select></label>
+            <label><span data-i18n="idExtra">Sayfaya ayrıca ekle</span><select id="idExtra" class="id-select"></select></label>
+            <label><span data-i18n="idDpi">Kalite</span><select id="idDpi" class="id-select"></select></label>
+          </div>
+          <p id="idFit" class="id-fit"></p>
+          <button id="idPrint" class="big-btn" data-i18n="idPrint">Yazdır</button>
+          <div class="id-row">
+            <button id="idSavePdf" class="ghost-btn" data-i18n="idSavePdf">PDF kaydet</button>
+            <button id="idSaveSheet" class="ghost-btn" data-i18n="idSaveSheet">Resim olarak kaydet</button>
+          </div>
+          <p class="id-note" data-i18n="idPrintNote">&quot;Sayfaya sığdır&quot; değil, %100 (gerçek boyut) yazdır. Sayfadaki 10 mm çizgi ölçünün doğru çıktığını gösterir.</p>
+        </div>
+        <button id="idRetake" class="link-btn" data-i18n="idRetake">Yeni fotoğraf çek</button>
+      </div>
+    
+    </div>
+  </section>
+  <section>
+    <h2>Nasıl yapılır?</h2>
+    <ol><li>Ülkeni ya da belgeni seç.</li><li>Pencere karşısında, düz bir duvarın önünde fotoğraf çek ya da elindekini seç.</li><li>Kontrollere bak: baş düz mü, gözler açık mı, ışık eşit mi, yer yetiyor mu.</li><li>Fotoğrafı indir ya da 10 × 15 cm veya A4 sayfaya bastır.</li></ol>
+  </section>
+  <section class="app">
+    <img src="icon.png" alt="" width="72" height="72">
+    <div><h2>Telefonda daha kolay</h2><p>Aynı araç Android için Lumivo'da da var. İnternetsiz çalışır, kamerayı açar, telefondan doğrudan yazdırır. Ücretsiz.</p><a class="play" href="https://play.google.com/store/apps/details?id=com.onyuss.lumivo&amp;referrer=utm_source%3Did-photo-web%26utm_medium%3Dweb%26utm_campaign%3Dtr">Lumivo'yu Google Play'den indir</a></div>
+  </section>
+  <section>
+    <h2>Sorular</h2>
+    <details><summary>Fotoğrafım kabul edilir mi?</summary><p>Bunu yalnızca başvurduğun kurum söyleyebilir. Araç en sık ret sebeplerini kontrol eder; ama bazı kurumlar fotoğrafçıda veya yeni çekilmiş fotoğraf ister, bazı ülkeler arka planı değiştirilmiş fotoğrafı kabul etmez. Önce ülkenin kurallarına bak.</p></details>
+    <details><summary>Biyometrik fotoğraf kaça kaç?</summary><p>Türkiye'de pasaport, kimlik kartı ve ehliyet için 50 × 60 mm, beyaz arka plan.</p></details>
+    <details><summary>Gerçekten ücretsiz mi?</summary><p>Evet. Filigran yok, üyelik yok, sonunda ödeme çıkmaz.</p></details>
+    <details><summary>Fotoğrafım nereye gidiyor?</summary><p>Hiçbir yere. Yüz kontrolü de arka plan da tarayıcının içinde yapılır.</p></details>
+    <details><summary>Doğru ölçüde nasıl bastırırım?</summary><p>“Sayfaya sığdır” değil, %100 (gerçek boyut) seç. Sayfada cetvelle ölçebileceğin 10 mm'lik bir çizgi var.</p></details>
+  </section>
+  <section>
+    <h2>Ülkelere göre fotoğraf ölçüleri</h2>
+    <p>Bulabildiğimiz yerde resmî sayfalardan, diğerlerinde yayımlanmış ölçü tablolarından alındı. Kurallar değişebilir; başvuracağın kuruma da bak.</p>
+    <div class="table"><table><thead><tr><th>Ülke</th><th>Fotoğraf</th><th>Baş yüksekliği</th></tr></thead><tbody>
+<tr><td>Almanya</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Amerika Birleşik Devletleri</td><td>2 × 2 in (51 × 51 mm)</td><td>25–35 mm</td></tr>
+<tr><td>Arjantin</td><td>40 × 40 mm</td><td>25–30 mm</td></tr>
+<tr><td>Avustralya</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Avusturya</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Bangladeş</td><td>45 × 55 mm</td><td>30–36 mm</td></tr>
+<tr><td>Belçika</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Birleşik Arap Emirlikleri</td><td>43 × 55 mm</td><td>32–36 mm</td></tr>
+<tr><td>Birleşik Krallık</td><td>35 × 45 mm</td><td>29–34 mm</td></tr>
+<tr><td>Brezilya</td><td>50 × 70 mm</td><td>36–44 mm</td></tr>
+<tr><td>Bulgaristan</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Çekya</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Çin</td><td>33 × 48 mm</td><td>28–33 mm</td></tr>
+<tr><td>Danimarka</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Ekvador</td><td>50 × 50 mm</td><td>30–38 mm</td></tr>
+<tr><td>Endonezya</td><td>40 × 60 mm</td><td>32–38 mm</td></tr>
+<tr><td>Estonya</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Fas</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Filipinler</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Finlandiya</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Fransa</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Güney Afrika</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Güney Kore</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Hırvatistan</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Hindistan</td><td>2 × 2 in (51 × 51 mm)</td><td>25–35 mm</td></tr>
+<tr><td>Hollanda</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>İrlanda</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>İspanya</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>İsrail</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>İsveç</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>İsviçre</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>İtalya</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>İzlanda</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Japonya</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Kanada</td><td>50 × 70 mm</td><td>31–36 mm</td></tr>
+<tr><td>Katar</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Kenya</td><td>50 × 50 mm</td><td>30–38 mm</td></tr>
+<tr><td>Kıbrıs</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Kolombiya</td><td>40 × 50 mm</td><td>25–35 mm</td></tr>
+<tr><td>Letonya</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Litvanya</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Lüksemburg</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Macaristan</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Malezya</td><td>35 × 50 mm</td><td>28–33 mm</td></tr>
+<tr><td>Malta</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Meksika</td><td>35 × 45 mm</td><td>25–35 mm</td></tr>
+<tr><td>Mısır</td><td>40 × 60 mm</td><td>32–38 mm</td></tr>
+<tr><td>Nijerya</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Norveç</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Pakistan</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Peru</td><td>35 × 45 mm</td><td>28–35 mm</td></tr>
+<tr><td>Polonya</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Portekiz</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Romanya</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Rusya</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Singapur</td><td>35 × 45 mm</td><td>25–35 mm</td></tr>
+<tr><td>Slovakya</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Slovenya</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Suudi Arabistan</td><td>40 × 60 mm</td><td>32–36 mm</td></tr>
+<tr><td>Şili</td><td>40 × 50 mm</td><td>30–36 mm</td></tr>
+<tr><td>Tayland</td><td>35 × 45 mm</td><td>28–33 mm</td></tr>
+<tr><td>Türkiye</td><td>50 × 60 mm</td><td>32–36 mm</td></tr>
+<tr><td>Ukrayna</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Ürdün</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Venezuela</td><td>30 × 40 mm</td><td>22–30 mm</td></tr>
+<tr><td>Vietnam</td><td>40 × 60 mm</td><td>32–38 mm</td></tr>
+<tr><td>Yeni Zelanda</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Yunanistan</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+</tbody></table></div>
+  </section>
+  <footer>Diğer diller: <a href="/id-photo/" hreflang="en">English</a> · <a href="/id-photo/es/" hreflang="es">Español</a> · <a href="/id-photo/pt/" hreflang="pt">Português</a> · <a href="/id-photo/id/" hreflang="id">Indonesia</a> · <a href="/id-photo/hi/" hreflang="hi">हिन्दी</a><br><a href="/">Onyuss</a></footer>
+</main>
+<div id="idNextSheet" class="sheet-bg" hidden>
+    <div class="sheet id-next" role="dialog" aria-labelledby="idNextTitle">
+      <h2 id="idNextTitle" data-i18n="idNextTitle">Kaydedildi. Başka bir şey lazım mı?</h2>
+      <div id="idNextPrint" class="id-next-block">
+        <p class="id-next-label" data-i18n="idNextPrint">Birkaç kopyayı tek sayfada bastır</p>
+        <div class="id-row">
+          <button id="idNext10x15" class="ghost-btn">10 × 15 cm</button>
+          <button id="idNextA4" class="ghost-btn">A4</button>
+        </div>
+      </div>
+      <div class="id-next-block">
+        <p class="id-next-label" data-i18n="idNextOther">Başka bir belge için de lazım mı?</p>
+        <p class="id-next-hint" data-i18n="idNextSame">Aynı fotoğraf, o belgenin ölçüsünde</p>
+        <div id="idNextDocs" class="id-next-docs"></div>
+      </div>
+      <div id="idNextLook" class="id-next-block" hidden>
+        <p class="id-next-label" data-i18n="idNextLook">Aynı fotoğrafla yeni bir görünüm ✨</p>
+        <p class="id-next-hint" data-i18n="idNextLookHint">Eğlence için, belgelerde kullanılmaz. İlk 3 tanesi ücretsiz.</p>
+        <div id="idNextLooks" class="id-next-looks"></div>
+      </div>
+      <button id="idNextDone" class="link-btn" data-i18n="colorDone">Bitti</button>
+    </div>
+  </div>
+
+  
+<div id="toast" class="toast" hidden role="status"></div>
+<div id="batchOverlay" class="busy" hidden><div class="spinner"></div><p id="batchProgress"></p></div>
+<script>window.ID_TEXTS = {"idChoose":"Belge, ülke veya ölçü","idTip1":"Düz bir duvarın önünde, yüzün pencereye dönük dur","idTip2":"Kameraya düz bak, yüzün ifadesiz, ağzın kapalı olsun","idTip3":"Gözlük, şapka ya da yüze düşen saç olmasın","idTip4":"Başının üstünde boşluk kalsın, omuzların görünsün","idTake":"Fotoğraf çek","idChooseBtn":"Fotoğraf seç","idNote":"Lumivo fotoğrafı kontrol edip ölçüsüne getirir, ama kurumlar daha sıkı olabilir. Başvuracağın yerin kurallarına göz at.","idGuides":"Baş ölçüsü çizgilerini göster","idSave":"Fotoğrafı kaydet","idPrintTitle":"Baskı","idPaper":"Kâğıt","idCopies":"Kopya","idExtra":"Sayfaya ayrıca ekle","idDpi":"Kalite","idPrint":"Yazdır","idSavePdf":"PDF kaydet","idSaveSheet":"Resim olarak kaydet","idPrintNote":"\"Sayfaya sığdır\" değil, %100 (gerçek boyut) yazdır. Sayfadaki 10 mm çizgi ölçünün doğru çıktığını gösterir.","idRetake":"Yeni fotoğraf çek","idNextTitle":"Kaydedildi. Başka bir şey lazım mı?","idNextPrint":"Birkaç kopyayı tek sayfada bastır","idNextOther":"Başka bir belge için de lazım mı?","idNextSame":"Aynı fotoğraf, o belgenin ölçüsünde","idNextLook":"Aynı fotoğrafla yeni bir görünüm ✨","idNextLookHint":"Eğlence için, belgelerde kullanılmaz. İlk 3 tanesi ücretsiz.","colorDone":"Bitti","idDocTr":"Türkiye: pasaport, kimlik kartı, ehliyet","idDocSchengen":"Schengen vizesi","idDocUsDv":"ABD Green Card çekilişi (DV)","idChecking":"Fotoğrafın kontrol ediliyor…","aiFailed":"Yüz algılama başlatılamadı. Lütfen tekrar dene.","idDocs":"Belgeler","idCountries":"Ülkeler","idOtherSizes":"Diğer ölçüler","idSpecLine":"{size} · baş {head} mm · {bg} arka plan","idBgWhite":"beyaz","idBgLight":"açık gri","idDigitalLine":"dosya {px} piksel, JPEG, en çok {kb} KB","idNoFace":"Yüz bulunamadı. İyi ışıkta kameraya dön","idOneFace":"Fotoğrafta tek kişi olmalı","idLevel":"Baş yana eğik: düz tut","idStraight":"Yüz dönük: kameraya düz bak","idChin":"Çene fazla yukarıda ya da aşağıda: başını düz tut","idEyes":"Gözler kapalı ya da yarı kapalı: açık tut","idMouth":"Ağız açık: kapat, ifadesiz dur","idLight":"Yüzdeki ışık eşit değil: pencereye ya da lambaya dön","idSharp":"Fotoğraf bulanık: kıpırdamadan tekrar dene","idFits":"Yer yetmiyor: kamerayı biraz uzaklaştır, başın ve omuzların sığsın","idClose":"Yüz çok küçük: biraz yaklaş","idHeadTop":"Başının üstü kesilmiş","idVerdictFail":"Bu fotoğraf büyük ihtimalle kabul edilmez. Yeniden çek","idVerdictWarn":"Kullanılabilir, ama aşağıdaki notlara bak","idVerdictOk":"Uygun görünüyor: kaydetmeye ve basmaya hazır","idSaved":"Fotoğraf indirildi","idCopiesFill":"Sayfayı doldur","idCopiesN":"{n} fotoğraf","idDpiHigh":"600 dpi (daha net)","idExtraNone":"Başka bir şey yok","idFitTwo":"{n} fotoğraf + ikinci ölçüde {m}","idFitOne":"Bu sayfada {n} fotoğraf","idSheetSaved":"{n} fotoğraflık baskı sayfası indirildi","idPdfSaved":"PDF indirildi","idSaveFailed":"Kaydedilemedi. Lütfen tekrar dene.","idOneFaceOk":"Tek kişi","idLevelOk":"Baş düz","idStraightOk":"Kameraya düz bakıyor","idChinOk":"Çene düz","idEyesOk":"Gözler açık","idMouthOk":"Ağız kapalı","idLightOk":"Yüzde ışık eşit","idSharpOk":"Net","idFitsOk":"Baş ve omuzlar sığıyor","idCloseOk":"Mesafe iyi","idHeadTopOk":"Başın tamamı fotoğrafta"};</script>
+<script src="js/web.js?v=6de3230d"></script>
+<script src="js/ai.js?v=6de3230d"></script>
+<script src="js/idphoto.js?v=6de3230d"></script>
+<script>startIdTool();</script>
+</body>
+</html>

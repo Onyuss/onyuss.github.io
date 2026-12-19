@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buat pas foto dan foto paspor gratis – tanpa daftar</title>
+<meta name="description" content="Buat pas foto, foto paspor, atau visa di browser. Ukuran tepat untuk 68 negara, latar polos, lembar cetak atau PDF. Gratis, dan fotomu tidak keluar dari perangkat.">
+<link rel="canonical" href="https://onyuss.github.io/id-photo/id/">
+<link rel="alternate" hreflang="en" href="https://onyuss.github.io/id-photo/">
+<link rel="alternate" hreflang="tr" href="https://onyuss.github.io/id-photo/tr/">
+<link rel="alternate" hreflang="es" href="https://onyuss.github.io/id-photo/es/">
+<link rel="alternate" hreflang="pt" href="https://onyuss.github.io/id-photo/pt/">
+<link rel="alternate" hreflang="id" href="https://onyuss.github.io/id-photo/id/">
+<link rel="alternate" hreflang="hi" href="https://onyuss.github.io/id-photo/hi/">
+<link rel="alternate" hreflang="x-default" href="https://onyuss.github.io/id-photo/">
+<meta property="og:title" content="Buat pas foto dan foto paspor gratis – tanpa daftar">
+<meta property="og:description" content="Buat pas foto, foto paspor, atau visa di browser. Ukuran tepat untuk 68 negara, latar polos, lembar cetak atau PDF. Gratis, dan fotomu tidak keluar dari perangkat.">
+<meta property="og:image" content="https://onyuss.github.io/id-photo/app/icon.png">
+<meta property="og:url" content="https://onyuss.github.io/id-photo/id/">
+<link rel="icon" href="/id-photo/app/icon.png">
+<link rel="stylesheet" href="/id-photo/app/style.css?v=6de3230d">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Buat pas foto dan foto paspor","url":"https://onyuss.github.io/id-photo/id/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"id","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah fotoku pasti diterima?","acceptedAnswer":{"@type":"Answer","text":"Hanya kantor terkait yang bisa memastikan. Alat ini memeriksa penyebab penolakan yang paling umum, tetapi ada kantor yang meminta foto studio atau foto baru, dan ada negara yang tidak menerima latar hasil edit. Cek dulu aturannya."}},{"@type":"Question","name":"Benar-benar gratis?","acceptedAnswer":{"@type":"Answer","text":"Ya. Tanpa watermark, tanpa akun, tanpa tagihan di akhir."}},{"@type":"Question","name":"Fotoku dikirim ke mana?","acceptedAnswer":{"@type":"Answer","text":"Tidak ke mana-mana. Pemeriksaan wajah dan latarnya berjalan di dalam browser."}},{"@type":"Question","name":"Bagaimana mencetak dengan ukuran yang benar?","acceptedAnswer":{"@type":"Answer","text":"Cetak pada 100% (ukuran asli), bukan “sesuaikan halaman”. Ada garis 10 mm di lembar untuk diukur."}}]}]</script>
+<!-- the app's code looks for its models next to the page -->
+<base href="/id-photo/app/">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Buat pas foto dan foto paspor</h1>
+    <p class="lead">Pilih foto. Fotonya diperiksa, dipotong ke ukuran yang benar, dan latarnya dibuat polos. Gratis, tanpa akun.</p>
+    <p class="private">🔒 Semua diproses di browser kamu. Foto tidak pernah diunggah.</p>
+  </header>
+  <section id="idSheet" class="tool">
+    <div class="sheet">
+      <div id="idPickStep">
+        <label class="id-label" for="idCountry" data-i18n="idChoose">Dokumen, negara atau ukuran</label>
+        <select id="idCountry" class="id-select"></select>
+        <p id="idSpec" class="id-spec"></p>
+        <ul class="id-tips">
+          <li data-i18n="idTip1">Berdiri di depan dinding polos, menghadap jendela</li>
+          <li data-i18n="idTip2">Lihat lurus ke kamera, wajah datar, mulut tertutup</li>
+          <li data-i18n="idTip3">Tanpa kacamata, topi, atau rambut menutupi wajah</li>
+          <li data-i18n="idTip4">Sisakan ruang di atas kepala dan tunjukkan bahu</li>
+        </ul>
+        <button id="idTake" class="big-btn" data-i18n="idTake">Ambil foto</button>
+        <button id="idChoose" class="ghost-btn" data-i18n="idChooseBtn">Pilih foto</button>
+        <p class="id-note" data-i18n="idNote">Lumivo memeriksa foto dan menyesuaikan ukurannya, tetapi kantor bisa lebih ketat. Cek aturan di tempat kamu mengajukan.</p>
+      </div>
+      
+      <p class="first" id="firstNote">Foto pertama butuh beberapa detik lebih lama karena alatnya dimuat dulu (sekitar 8 MB).</p>
+      <div id="idResultStep" hidden>
+        <p id="idVerdict" class="id-verdict"></p>
+        <div class="id-preview-wrap"><canvas id="idPreview"></canvas></div>
+        <label class="id-guides"><input type="checkbox" id="idGuides"> <span data-i18n="idGuides">Tampilkan garis ukuran kepala</span> · <span id="idSizeNote"></span></label>
+        <ul id="idChecks" class="id-checks"></ul>
+        <button id="idSave" class="big-btn" data-i18n="idSave">Simpan foto</button>
+        <div id="idPrintBox" class="id-print" hidden>
+          <h3 data-i18n="idPrintTitle">Cetak</h3>
+          <div class="id-grid">
+            <label><span data-i18n="idPaper">Kertas</span><select id="idPaper" class="id-select"></select></label>
+            <label><span data-i18n="idCopies">Jumlah</span><select id="idCopies" class="id-select"></select></label>
+            <label><span data-i18n="idExtra">Tambahkan juga</span><select id="idExtra" class="id-select"></select></label>
+            <label><span data-i18n="idDpi">Kualitas</span><select id="idDpi" class="id-select"></select></label>
+          </div>
+          <p id="idFit" class="id-fit"></p>
+          <button id="idPrint" class="big-btn" data-i18n="idPrint">Cetak</button>
+          <div class="id-row">
+            <button id="idSavePdf" class="ghost-btn" data-i18n="idSavePdf">Simpan PDF</button>
+            <button id="idSaveSheet" class="ghost-btn" data-i18n="idSaveSheet">Simpan sebagai gambar</button>
+          </div>
+          <p class="id-note" data-i18n="idPrintNote">Cetak 100% (ukuran asli), bukan &quot;sesuaikan halaman&quot;. Garis 10 mm di lembar menunjukkan ukurannya pas.</p>
+        </div>
+        <button id="idRetake" class="link-btn" data-i18n="idRetake">Ambil foto lain</button>
+      </div>
+    
+    </div>
+  </section>
+  <section>
+    <h2>Caranya</h2>
+    <ol><li>Pilih negara atau dokumen.</li><li>Ambil foto menghadap jendela dengan dinding polos di belakang, atau pakai foto yang ada.</li><li>Lihat hasil pemeriksaan: kepala tegak, mata terbuka, cahaya rata, ruang cukup.</li><li>Unduh fotonya, atau cetak lembar 10 × 15 cm atau A4.</li></ol>
+  </section>
+  <section class="app">
+    <img src="icon.png" alt="" width="72" height="72">
+    <div><h2>Lebih mudah di HP</h2><p>Lumivo punya alat yang sama untuk Android. Bisa tanpa internet, langsung membuka kamera, dan mencetak dari HP. Gratis.</p><a class="play" href="https://play.google.com/store/apps/details?id=com.onyuss.lumivo&amp;referrer=utm_source%3Did-photo-web%26utm_medium%3Dweb%26utm_campaign%3Did">Lumivo di Google Play</a></div>
+  </section>
+  <section>
+    <h2>Pertanyaan</h2>
+    <details><summary>Apakah fotoku pasti diterima?</summary><p>Hanya kantor terkait yang bisa memastikan. Alat ini memeriksa penyebab penolakan yang paling umum, tetapi ada kantor yang meminta foto studio atau foto baru, dan ada negara yang tidak menerima latar hasil edit. Cek dulu aturannya.</p></details>
+    <details><summary>Benar-benar gratis?</summary><p>Ya. Tanpa watermark, tanpa akun, tanpa tagihan di akhir.</p></details>
+    <details><summary>Fotoku dikirim ke mana?</summary><p>Tidak ke mana-mana. Pemeriksaan wajah dan latarnya berjalan di dalam browser.</p></details>
+    <details><summary>Bagaimana mencetak dengan ukuran yang benar?</summary><p>Cetak pada 100% (ukuran asli), bukan “sesuaikan halaman”. Ada garis 10 mm di lembar untuk diukur.</p></details>
+  </section>
+  <section>
+    <h2>Ukuran foto per negara</h2>
+    <p>Diambil dari halaman resmi jika ada, selebihnya dari tabel ukuran yang diterbitkan. Aturan bisa berubah, jadi cek juga ke kantor tempat kamu mengajukan.</p>
+    <div class="table"><table><thead><tr><th>Negara</th><th>Foto</th><th>Tinggi kepala</th></tr></thead><tbody>
+<tr><td>Afrika Selatan</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Amerika Serikat</td><td>2 × 2 in (51 × 51 mm)</td><td>25–35 mm</td></tr>
+<tr><td>Arab Saudi</td><td>40 × 60 mm</td><td>32–36 mm</td></tr>
+<tr><td>Argentina</td><td>40 × 40 mm</td><td>25–30 mm</td></tr>
+<tr><td>Australia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Austria</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Bangladesh</td><td>45 × 55 mm</td><td>30–36 mm</td></tr>
+<tr><td>Belanda</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Belgia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Brasil</td><td>50 × 70 mm</td><td>36–44 mm</td></tr>
+<tr><td>Bulgaria</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Ceko</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Cile</td><td>40 × 50 mm</td><td>30–36 mm</td></tr>
+<tr><td>Denmark</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Ekuador</td><td>50 × 50 mm</td><td>30–38 mm</td></tr>
+<tr><td>Estonia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Filipina</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Finlandia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Hungaria</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>India</td><td>2 × 2 in (51 × 51 mm)</td><td>25–35 mm</td></tr>
+<tr><td>Indonesia</td><td>40 × 60 mm</td><td>32–38 mm</td></tr>
+<tr><td>Inggris Raya</td><td>35 × 45 mm</td><td>29–34 mm</td></tr>
+<tr><td>Irlandia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Islandia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Israel</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Italia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Jepang</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Jerman</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Kanada</td><td>50 × 70 mm</td><td>31–36 mm</td></tr>
+<tr><td>Kenya</td><td>50 × 50 mm</td><td>30–38 mm</td></tr>
+<tr><td>Kolombia</td><td>40 × 50 mm</td><td>25–35 mm</td></tr>
+<tr><td>Korea Selatan</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Kroasia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Latvia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Lituania</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Luksemburg</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Malaysia</td><td>35 × 50 mm</td><td>28–33 mm</td></tr>
+<tr><td>Malta</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Maroko</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Meksiko</td><td>35 × 45 mm</td><td>25–35 mm</td></tr>
+<tr><td>Mesir</td><td>40 × 60 mm</td><td>32–38 mm</td></tr>
+<tr><td>Nigeria</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Norwegia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Pakistan</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Peru</td><td>35 × 45 mm</td><td>28–35 mm</td></tr>
+<tr><td>Polandia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Portugal</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Prancis</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Qatar</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Rumania</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Rusia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Selandia Baru</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Singapura</td><td>35 × 45 mm</td><td>25–35 mm</td></tr>
+<tr><td>Siprus</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Slovakia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Slovenia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Spanyol</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Swedia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Swiss</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Thailand</td><td>35 × 45 mm</td><td>28–33 mm</td></tr>
+<tr><td>Tiongkok</td><td>33 × 48 mm</td><td>28–33 mm</td></tr>
+<tr><td>Turki</td><td>50 × 60 mm</td><td>32–36 mm</td></tr>
+<tr><td>Ukraina</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Uni Emirat Arab</td><td>43 × 55 mm</td><td>32–36 mm</td></tr>
+<tr><td>Venezuela</td><td>30 × 40 mm</td><td>22–30 mm</td></tr>
+<tr><td>Vietnam</td><td>40 × 60 mm</td><td>32–38 mm</td></tr>
+<tr><td>Yordania</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Yunani</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+</tbody></table></div>
+  </section>
+  <footer>Bahasa lain: <a href="/id-photo/" hreflang="en">English</a> · <a href="/id-photo/tr/" hreflang="tr">Türkçe</a> · <a href="/id-photo/es/" hreflang="es">Español</a> · <a href="/id-photo/pt/" hreflang="pt">Português</a> · <a href="/id-photo/hi/" hreflang="hi">हिन्दी</a><br><a href="/">Onyuss</a></footer>
+</main>
+<div id="idNextSheet" class="sheet-bg" hidden>
+    <div class="sheet id-next" role="dialog" aria-labelledby="idNextTitle">
+      <h2 id="idNextTitle" data-i18n="idNextTitle">Tersimpan. Ada lagi yang perlu?</h2>
+      <div id="idNextPrint" class="id-next-block">
+        <p class="id-next-label" data-i18n="idNextPrint">Cetak satu lembar berisi beberapa salinan</p>
+        <div class="id-row">
+          <button id="idNext10x15" class="ghost-btn">10 × 15 cm</button>
+          <button id="idNextA4" class="ghost-btn">A4</button>
+        </div>
+      </div>
+      <div class="id-next-block">
+        <p class="id-next-label" data-i18n="idNextOther">Perlu juga untuk dokumen lain?</p>
+        <p class="id-next-hint" data-i18n="idNextSame">Foto yang sama, dengan ukuran dokumen itu</p>
+        <div id="idNextDocs" class="id-next-docs"></div>
+      </div>
+      <div id="idNextLook" class="id-next-block" hidden>
+        <p class="id-next-label" data-i18n="idNextLook">Foto yang sama, gaya baru ✨</p>
+        <p class="id-next-hint" data-i18n="idNextLookHint">Hanya untuk seru-seruan, bukan untuk dokumen. 3 yang pertama gratis.</p>
+        <div id="idNextLooks" class="id-next-looks"></div>
+      </div>
+      <button id="idNextDone" class="link-btn" data-i18n="colorDone">Selesai</button>
+    </div>
+  </div>
+
+  
+<div id="toast" class="toast" hidden role="status"></div>
+<div id="batchOverlay" class="busy" hidden><div class="spinner"></div><p id="batchProgress"></p></div>
+<script>window.ID_TEXTS = {"idChoose":"Dokumen, negara atau ukuran","idTip1":"Berdiri di depan dinding polos, menghadap jendela","idTip2":"Lihat lurus ke kamera, wajah datar, mulut tertutup","idTip3":"Tanpa kacamata, topi, atau rambut menutupi wajah","idTip4":"Sisakan ruang di atas kepala dan tunjukkan bahu","idTake":"Ambil foto","idChooseBtn":"Pilih foto","idNote":"Lumivo memeriksa foto dan menyesuaikan ukurannya, tetapi kantor bisa lebih ketat. Cek aturan di tempat kamu mengajukan.","idGuides":"Tampilkan garis ukuran kepala","idSave":"Simpan foto","idPrintTitle":"Cetak","idPaper":"Kertas","idCopies":"Jumlah","idExtra":"Tambahkan juga","idDpi":"Kualitas","idPrint":"Cetak","idSavePdf":"Simpan PDF","idSaveSheet":"Simpan sebagai gambar","idPrintNote":"Cetak 100% (ukuran asli), bukan \"sesuaikan halaman\". Garis 10 mm di lembar menunjukkan ukurannya pas.","idRetake":"Ambil foto lain","idNextTitle":"Tersimpan. Ada lagi yang perlu?","idNextPrint":"Cetak satu lembar berisi beberapa salinan","idNextOther":"Perlu juga untuk dokumen lain?","idNextSame":"Foto yang sama, dengan ukuran dokumen itu","idNextLook":"Foto yang sama, gaya baru ✨","idNextLookHint":"Hanya untuk seru-seruan, bukan untuk dokumen. 3 yang pertama gratis.","colorDone":"Selesai","idDocTr":"Turki: paspor, KTP, SIM","idDocSchengen":"Visa Schengen","idDocUsDv":"Lotre green card AS (DV)","idChecking":"Memeriksa fotomu…","aiFailed":"Deteksi wajah gagal dimulai. Silakan coba lagi.","idDocs":"Dokumen","idCountries":"Negara","idOtherSizes":"Ukuran lain","idSpecLine":"{size} · kepala {head} mm · latar {bg}","idBgWhite":"putih","idBgLight":"abu-abu muda","idDigitalLine":"file {px} px, JPEG, maks. {kb} KB","idNoFace":"Wajah tidak ditemukan. Hadap kamera dengan cahaya cukup","idOneFace":"Hanya boleh satu orang di foto","idLevel":"Kepala miring: tegakkan","idStraight":"Wajah menoleh: lihat lurus ke kamera","idChin":"Dagu terlalu naik atau turun: tegakkan kepala","idEyes":"Mata tertutup atau setengah tertutup: buka mata","idMouth":"Mulut terbuka: tutup, ekspresi datar","idLight":"Cahaya di wajah tidak rata: hadap ke jendela atau lampu","idSharp":"Foto buram: diam sebentar lalu ulangi","idFits":"Ruang kurang: jauhkan kamera agar kepala dan bahu muat","idClose":"Wajah terlalu kecil: mendekat sedikit","idHeadTop":"Bagian atas kepala terpotong","idVerdictFail":"Foto ini kemungkinan besar ditolak. Ambil foto lain","idVerdictWarn":"Bisa dipakai, tapi cek catatan di bawah","idVerdictOk":"Terlihat bagus: siap disimpan dan dicetak","idSaved":"Foto diunduh","idCopiesFill":"Penuhi halaman","idCopiesN":"{n} foto","idDpiHigh":"600 dpi (lebih tajam)","idExtraNone":"Tidak ada","idFitTwo":"{n} foto + {m} ukuran kedua","idFitOne":"{n} foto di lembar ini","idSheetSaved":"Lembar berisi {n} foto diunduh","idPdfSaved":"PDF diunduh","idSaveFailed":"Gagal menyimpan. Coba lagi.","idOneFaceOk":"Satu orang","idLevelOk":"Kepala tegak","idStraightOk":"Melihat lurus ke kamera","idChinOk":"Dagu lurus","idEyesOk":"Mata terbuka","idMouthOk":"Mulut tertutup","idLightOk":"Cahaya di wajah rata","idSharpOk":"Tajam","idFitsOk":"Kepala dan bahu muat","idCloseOk":"Jarak pas","idHeadTopOk":"Seluruh kepala ada di foto"};</script>
+<script src="js/web.js?v=6de3230d"></script>
+<script src="js/ai.js?v=6de3230d"></script>
+<script src="js/idphoto.js?v=6de3230d"></script>
+<script>startIdTool();</script>
+</body>
+</html>

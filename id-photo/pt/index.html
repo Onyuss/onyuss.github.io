@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foto 3x4 e de passaporte grátis – sem cadastro</title>
+<meta name="description" content="Faça foto 3x4, de passaporte ou visto no navegador. Tamanho certo para 68 países, fundo liso, folha para imprimir ou PDF. Grátis, e sua foto não sai do aparelho.">
+<link rel="canonical" href="https://onyuss.github.io/id-photo/pt/">
+<link rel="alternate" hreflang="en" href="https://onyuss.github.io/id-photo/">
+<link rel="alternate" hreflang="tr" href="https://onyuss.github.io/id-photo/tr/">
+<link rel="alternate" hreflang="es" href="https://onyuss.github.io/id-photo/es/">
+<link rel="alternate" hreflang="pt" href="https://onyuss.github.io/id-photo/pt/">
+<link rel="alternate" hreflang="id" href="https://onyuss.github.io/id-photo/id/">
+<link rel="alternate" hreflang="hi" href="https://onyuss.github.io/id-photo/hi/">
+<link rel="alternate" hreflang="x-default" href="https://onyuss.github.io/id-photo/">
+<meta property="og:title" content="Foto 3x4 e de passaporte grátis – sem cadastro">
+<meta property="og:description" content="Faça foto 3x4, de passaporte ou visto no navegador. Tamanho certo para 68 países, fundo liso, folha para imprimir ou PDF. Grátis, e sua foto não sai do aparelho.">
+<meta property="og:image" content="https://onyuss.github.io/id-photo/app/icon.png">
+<meta property="og:url" content="https://onyuss.github.io/id-photo/pt/">
+<link rel="icon" href="/id-photo/app/icon.png">
+<link rel="stylesheet" href="/id-photo/app/style.css?v=6de3230d">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Foto 3x4 e de passaporte","url":"https://onyuss.github.io/id-photo/pt/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"pt","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Minha foto vai ser aceita?","acceptedAnswer":{"@type":"Answer","text":"Só o órgão pode dizer. A ferramenta confere os motivos de recusa mais comuns, mas alguns lugares pedem foto de estúdio ou recente, e alguns países não aceitam fundo editado. Veja antes as regras do seu caso."}},{"@type":"Question","name":"É grátis mesmo?","acceptedAnswer":{"@type":"Answer","text":"Sim. Sem marca d'água, sem cadastro e sem cobrança no final."}},{"@type":"Question","name":"Para onde vai a minha foto?","acceptedAnswer":{"@type":"Answer","text":"Para lugar nenhum. A conferência do rosto e o fundo são feitos dentro do navegador."}},{"@type":"Question","name":"Como imprimir no tamanho certo?","acceptedAnswer":{"@type":"Answer","text":"Imprima em 100% (tamanho real), não “ajustar à página”. A folha tem uma linha de 10 mm para você medir."}}]}]</script>
+<!-- the app's code looks for its models next to the page -->
+<base href="/id-photo/app/">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Foto 3x4 e de passaporte</h1>
+    <p class="lead">Escolha uma foto. Ela é conferida, cortada no tamanho certo e fica com fundo liso. Grátis e sem cadastro.</p>
+    <p class="private">🔒 Tudo acontece no seu navegador. Sua foto nunca é enviada.</p>
+  </header>
+  <section id="idSheet" class="tool">
+    <div class="sheet">
+      <div id="idPickStep">
+        <label class="id-label" for="idCountry" data-i18n="idChoose">Documento, país ou tamanho</label>
+        <select id="idCountry" class="id-select"></select>
+        <p id="idSpec" class="id-spec"></p>
+        <ul class="id-tips">
+          <li data-i18n="idTip1">Fique em frente a uma parede lisa, de frente para uma janela</li>
+          <li data-i18n="idTip2">Olhe direto para a câmera, rosto neutro, boca fechada</li>
+          <li data-i18n="idTip3">Sem óculos, chapéu ou cabelo no rosto</li>
+          <li data-i18n="idTip4">Deixe espaço acima da cabeça e mostre os ombros</li>
+        </ul>
+        <button id="idTake" class="big-btn" data-i18n="idTake">Tirar foto</button>
+        <button id="idChoose" class="ghost-btn" data-i18n="idChooseBtn">Escolher uma foto</button>
+        <p class="id-note" data-i18n="idNote">O Lumivo verifica a foto e ajusta o tamanho, mas os órgãos podem ser mais rigorosos. Confira as regras onde você vai entregar.</p>
+      </div>
+      
+      <p class="first" id="firstNote">A primeira foto demora uns segundos a mais enquanto a ferramenta carrega (cerca de 8 MB).</p>
+      <div id="idResultStep" hidden>
+        <p id="idVerdict" class="id-verdict"></p>
+        <div class="id-preview-wrap"><canvas id="idPreview"></canvas></div>
+        <label class="id-guides"><input type="checkbox" id="idGuides"> <span data-i18n="idGuides">Mostrar as linhas de tamanho da cabeça</span> · <span id="idSizeNote"></span></label>
+        <ul id="idChecks" class="id-checks"></ul>
+        <button id="idSave" class="big-btn" data-i18n="idSave">Salvar foto</button>
+        <div id="idPrintBox" class="id-print" hidden>
+          <h3 data-i18n="idPrintTitle">Imprimir</h3>
+          <div class="id-grid">
+            <label><span data-i18n="idPaper">Papel</span><select id="idPaper" class="id-select"></select></label>
+            <label><span data-i18n="idCopies">Cópias</span><select id="idCopies" class="id-select"></select></label>
+            <label><span data-i18n="idExtra">Adicionar também</span><select id="idExtra" class="id-select"></select></label>
+            <label><span data-i18n="idDpi">Qualidade</span><select id="idDpi" class="id-select"></select></label>
+          </div>
+          <p id="idFit" class="id-fit"></p>
+          <button id="idPrint" class="big-btn" data-i18n="idPrint">Imprimir</button>
+          <div class="id-row">
+            <button id="idSavePdf" class="ghost-btn" data-i18n="idSavePdf">Salvar PDF</button>
+            <button id="idSaveSheet" class="ghost-btn" data-i18n="idSaveSheet">Salvar como imagem</button>
+          </div>
+          <p class="id-note" data-i18n="idPrintNote">Imprima em 100% (tamanho real), não &quot;ajustar à página&quot;. A linha de 10 mm da folha mostra que o tamanho saiu certo.</p>
+        </div>
+        <button id="idRetake" class="link-btn" data-i18n="idRetake">Tirar outra foto</button>
+      </div>
+    
+    </div>
+  </section>
+  <section>
+    <h2>Como fazer</h2>
+    <ol><li>Escolha o país, o documento ou o tamanho (o 3x4 é 30 × 40 mm, no fim da lista).</li><li>Tire a foto de frente para uma janela, com uma parede lisa atrás, ou use uma que você já tem.</li><li>Veja a conferência: cabeça reta, olhos abertos, luz igual, espaço suficiente.</li><li>Baixe a foto ou imprima uma folha 10 × 15 cm ou A4.</li></ol>
+  </section>
+  <section class="app">
+    <img src="icon.png" alt="" width="72" height="72">
+    <div><h2>Mais fácil no celular</h2><p>O Lumivo tem a mesma ferramenta para Android. Funciona sem internet, abre a câmera e imprime direto do celular. Grátis.</p><a class="play" href="https://play.google.com/store/apps/details?id=com.onyuss.lumivo&amp;referrer=utm_source%3Did-photo-web%26utm_medium%3Dweb%26utm_campaign%3Dpt">Lumivo no Google Play</a></div>
+  </section>
+  <section>
+    <h2>Perguntas</h2>
+    <details><summary>Minha foto vai ser aceita?</summary><p>Só o órgão pode dizer. A ferramenta confere os motivos de recusa mais comuns, mas alguns lugares pedem foto de estúdio ou recente, e alguns países não aceitam fundo editado. Veja antes as regras do seu caso.</p></details>
+    <details><summary>É grátis mesmo?</summary><p>Sim. Sem marca d'água, sem cadastro e sem cobrança no final.</p></details>
+    <details><summary>Para onde vai a minha foto?</summary><p>Para lugar nenhum. A conferência do rosto e o fundo são feitos dentro do navegador.</p></details>
+    <details><summary>Como imprimir no tamanho certo?</summary><p>Imprima em 100% (tamanho real), não “ajustar à página”. A folha tem uma linha de 10 mm para você medir.</p></details>
+  </section>
+  <section>
+    <h2>Tamanhos por país</h2>
+    <p>Tirados de páginas oficiais quando encontramos e, nos outros casos, de tabelas publicadas. As regras mudam: confira com o órgão onde você vai usar a foto.</p>
+    <div class="table"><table><thead><tr><th>País</th><th>Foto</th><th>Altura da cabeça</th></tr></thead><tbody>
+<tr><td>África do Sul</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Alemanha</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Arábia Saudita</td><td>40 × 60 mm</td><td>32–36 mm</td></tr>
+<tr><td>Argentina</td><td>40 × 40 mm</td><td>25–30 mm</td></tr>
+<tr><td>Austrália</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Áustria</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Bangladesh</td><td>45 × 55 mm</td><td>30–36 mm</td></tr>
+<tr><td>Bélgica</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Brasil</td><td>50 × 70 mm</td><td>36–44 mm</td></tr>
+<tr><td>Bulgária</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Canadá</td><td>50 × 70 mm</td><td>31–36 mm</td></tr>
+<tr><td>Catar</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Chile</td><td>40 × 50 mm</td><td>30–36 mm</td></tr>
+<tr><td>China</td><td>33 × 48 mm</td><td>28–33 mm</td></tr>
+<tr><td>Chipre</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Colômbia</td><td>40 × 50 mm</td><td>25–35 mm</td></tr>
+<tr><td>Coreia do Sul</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Croácia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Dinamarca</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Egito</td><td>40 × 60 mm</td><td>32–38 mm</td></tr>
+<tr><td>Emirados Árabes Unidos</td><td>43 × 55 mm</td><td>32–36 mm</td></tr>
+<tr><td>Equador</td><td>50 × 50 mm</td><td>30–38 mm</td></tr>
+<tr><td>Eslováquia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Eslovênia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Espanha</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Estados Unidos</td><td>2 × 2 in (51 × 51 mm)</td><td>25–35 mm</td></tr>
+<tr><td>Estônia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Filipinas</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Finlândia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>França</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Grécia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Hungria</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Índia</td><td>2 × 2 in (51 × 51 mm)</td><td>25–35 mm</td></tr>
+<tr><td>Indonésia</td><td>40 × 60 mm</td><td>32–38 mm</td></tr>
+<tr><td>Irlanda</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Islândia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Israel</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Itália</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Japão</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Jordânia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Letônia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Lituânia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Luxemburgo</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Malásia</td><td>35 × 50 mm</td><td>28–33 mm</td></tr>
+<tr><td>Malta</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Marrocos</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>México</td><td>35 × 45 mm</td><td>25–35 mm</td></tr>
+<tr><td>Nigéria</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Noruega</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Nova Zelândia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Países Baixos</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Paquistão</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Peru</td><td>35 × 45 mm</td><td>28–35 mm</td></tr>
+<tr><td>Polônia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Portugal</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Quênia</td><td>50 × 50 mm</td><td>30–38 mm</td></tr>
+<tr><td>Reino Unido</td><td>35 × 45 mm</td><td>29–34 mm</td></tr>
+<tr><td>Romênia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Rússia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Singapura</td><td>35 × 45 mm</td><td>25–35 mm</td></tr>
+<tr><td>Suécia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Suíça</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Tailândia</td><td>35 × 45 mm</td><td>28–33 mm</td></tr>
+<tr><td>Tchéquia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Turquia</td><td>50 × 60 mm</td><td>32–36 mm</td></tr>
+<tr><td>Ucrânia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Venezuela</td><td>30 × 40 mm</td><td>22–30 mm</td></tr>
+<tr><td>Vietnã</td><td>40 × 60 mm</td><td>32–38 mm</td></tr>
+</tbody></table></div>
+  </section>
+  <footer>Outros idiomas: <a href="/id-photo/" hreflang="en">English</a> · <a href="/id-photo/tr/" hreflang="tr">Türkçe</a> · <a href="/id-photo/es/" hreflang="es">Español</a> · <a href="/id-photo/id/" hreflang="id">Indonesia</a> · <a href="/id-photo/hi/" hreflang="hi">हिन्दी</a><br><a href="/">Onyuss</a></footer>
+</main>
+<div id="idNextSheet" class="sheet-bg" hidden>
+    <div class="sheet id-next" role="dialog" aria-labelledby="idNextTitle">
+      <h2 id="idNextTitle" data-i18n="idNextTitle">Salva. Precisa de mais alguma coisa?</h2>
+      <div id="idNextPrint" class="id-next-block">
+        <p class="id-next-label" data-i18n="idNextPrint">Imprimir uma folha com cópias</p>
+        <div class="id-row">
+          <button id="idNext10x15" class="ghost-btn">10 × 15 cm</button>
+          <button id="idNextA4" class="ghost-btn">A4</button>
+        </div>
+      </div>
+      <div class="id-next-block">
+        <p class="id-next-label" data-i18n="idNextOther">Precisa dela para outro documento?</p>
+        <p class="id-next-hint" data-i18n="idNextSame">A mesma foto, no tamanho desse documento</p>
+        <div id="idNextDocs" class="id-next-docs"></div>
+      </div>
+      <div id="idNextLook" class="id-next-block" hidden>
+        <p class="id-next-label" data-i18n="idNextLook">A mesma foto, outro visual ✨</p>
+        <p class="id-next-hint" data-i18n="idNextLookHint">Só por diversão, não vale para documentos. Os 3 primeiros são grátis.</p>
+        <div id="idNextLooks" class="id-next-looks"></div>
+      </div>
+      <button id="idNextDone" class="link-btn" data-i18n="colorDone">Concluído</button>
+    </div>
+  </div>
+
+  
+<div id="toast" class="toast" hidden role="status"></div>
+<div id="batchOverlay" class="busy" hidden><div class="spinner"></div><p id="batchProgress"></p></div>
+<script>window.ID_TEXTS = {"idChoose":"Documento, país ou tamanho","idTip1":"Fique em frente a uma parede lisa, de frente para uma janela","idTip2":"Olhe direto para a câmera, rosto neutro, boca fechada","idTip3":"Sem óculos, chapéu ou cabelo no rosto","idTip4":"Deixe espaço acima da cabeça e mostre os ombros","idTake":"Tirar foto","idChooseBtn":"Escolher uma foto","idNote":"O Lumivo verifica a foto e ajusta o tamanho, mas os órgãos podem ser mais rigorosos. Confira as regras onde você vai entregar.","idGuides":"Mostrar as linhas de tamanho da cabeça","idSave":"Salvar foto","idPrintTitle":"Imprimir","idPaper":"Papel","idCopies":"Cópias","idExtra":"Adicionar também","idDpi":"Qualidade","idPrint":"Imprimir","idSavePdf":"Salvar PDF","idSaveSheet":"Salvar como imagem","idPrintNote":"Imprima em 100% (tamanho real), não \"ajustar à página\". A linha de 10 mm da folha mostra que o tamanho saiu certo.","idRetake":"Tirar outra foto","idNextTitle":"Salva. Precisa de mais alguma coisa?","idNextPrint":"Imprimir uma folha com cópias","idNextOther":"Precisa dela para outro documento?","idNextSame":"A mesma foto, no tamanho desse documento","idNextLook":"A mesma foto, outro visual ✨","idNextLookHint":"Só por diversão, não vale para documentos. Os 3 primeiros são grátis.","colorDone":"Concluído","idDocTr":"Turquia: passaporte, identidade, CNH","idDocSchengen":"Visto Schengen","idDocUsDv":"Loteria do green card dos EUA (DV)","idChecking":"Verificando sua foto…","aiFailed":"Não foi possível iniciar a detecção de rostos. Tente de novo.","idDocs":"Documentos","idCountries":"Países","idOtherSizes":"Outros tamanhos","idSpecLine":"{size} · cabeça {head} mm · fundo {bg}","idBgWhite":"branco","idBgLight":"cinza-claro","idDigitalLine":"arquivo {px} px, JPEG, máx. {kb} KB","idNoFace":"Nenhum rosto encontrado. Olhe para a câmera com boa luz","idOneFace":"Só pode haver uma pessoa na foto","idLevel":"Cabeça inclinada: mantenha reta","idStraight":"Rosto virado: olhe direto para a câmera","idChin":"Queixo alto ou baixo demais: mantenha a cabeça reta","idEyes":"Olhos fechados ou semicerrados: mantenha abertos","idMouth":"Boca aberta: feche, expressão neutra","idLight":"Luz desigual no rosto: fique de frente para uma janela ou lâmpada","idSharp":"A foto está tremida: fique parado e tente de novo","idFits":"Falta espaço: afaste a câmera para caber cabeça e ombros","idClose":"Rosto pequeno demais: chegue um pouco mais perto","idHeadTop":"O alto da cabeça ficou cortado","idVerdictFail":"É provável que esta foto seja recusada. Tire outra","idVerdictWarn":"Dá para usar, mas veja as observações","idVerdictOk":"Parece boa: pronta para salvar e imprimir","idSaved":"Foto baixada","idCopiesFill":"Preencher a folha","idCopiesN":"{n} fotos","idDpiHigh":"600 dpi (mais nítida)","idExtraNone":"Nada mais","idFitTwo":"{n} fotos + {m} no segundo tamanho","idFitOne":"{n} fotos nesta folha","idSheetSaved":"Folha com {n} fotos baixada","idPdfSaved":"PDF baixado","idSaveFailed":"Não foi possível salvar. Tente de novo.","idOneFaceOk":"Uma pessoa","idLevelOk":"Cabeça reta","idStraightOk":"Olhando direto para a câmera","idChinOk":"Queixo reto","idEyesOk":"Olhos abertos","idMouthOk":"Boca fechada","idLightOk":"Luz uniforme no rosto","idSharpOk":"Nítida","idFitsOk":"Cabeça e ombros cabem","idCloseOk":"Boa distância","idHeadTopOk":"Cabeça inteira na foto"};</script>
+<script src="js/web.js?v=6de3230d"></script>
+<script src="js/ai.js?v=6de3230d"></script>
+<script src="js/idphoto.js?v=6de3230d"></script>
+<script>startIdTool();</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>मुफ़्त पासपोर्ट साइज़ फ़ोटो बनाएँ – बिना अकाउंट</title>
+<meta name="description" content="ब्राउज़र में ही पासपोर्ट, वीज़ा या आईडी फ़ोटो बनाएँ। 68 देशों के लिए सही साइज़, सादा बैकग्राउंड, प्रिंट शीट या PDF। मुफ़्त, और फ़ोटो आपके डिवाइस से बाहर नहीं जाती।">
+<link rel="canonical" href="https://onyuss.github.io/id-photo/hi/">
+<link rel="alternate" hreflang="en" href="https://onyuss.github.io/id-photo/">
+<link rel="alternate" hreflang="tr" href="https://onyuss.github.io/id-photo/tr/">
+<link rel="alternate" hreflang="es" href="https://onyuss.github.io/id-photo/es/">
+<link rel="alternate" hreflang="pt" href="https://onyuss.github.io/id-photo/pt/">
+<link rel="alternate" hreflang="id" href="https://onyuss.github.io/id-photo/id/">
+<link rel="alternate" hreflang="hi" href="https://onyuss.github.io/id-photo/hi/">
+<link rel="alternate" hreflang="x-default" href="https://onyuss.github.io/id-photo/">
+<meta property="og:title" content="मुफ़्त पासपोर्ट साइज़ फ़ोटो बनाएँ – बिना अकाउंट">
+<meta property="og:description" content="ब्राउज़र में ही पासपोर्ट, वीज़ा या आईडी फ़ोटो बनाएँ। 68 देशों के लिए सही साइज़, सादा बैकग्राउंड, प्रिंट शीट या PDF। मुफ़्त, और फ़ोटो आपके डिवाइस से बाहर नहीं जाती।">
+<meta property="og:image" content="https://onyuss.github.io/id-photo/app/icon.png">
+<meta property="og:url" content="https://onyuss.github.io/id-photo/hi/">
+<link rel="icon" href="/id-photo/app/icon.png">
+<link rel="stylesheet" href="/id-photo/app/style.css?v=6de3230d">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"पासपोर्ट साइज़ फ़ोटो बनाएँ","url":"https://onyuss.github.io/id-photo/hi/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"hi","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"क्या मेरी फ़ोटो मंज़ूर होगी?","acceptedAnswer":{"@type":"Answer","text":"यह सिर्फ़ वह दफ़्तर बता सकता है। टूल नामंज़ूरी की सबसे आम वजहें जाँचता है, पर कुछ दफ़्तर स्टूडियो या नई फ़ोटो माँगते हैं और कुछ देश बदला हुआ बैकग्राउंड नहीं मानते। पहले नियम देख लें।"}},{"@type":"Question","name":"क्या यह सच में मुफ़्त है?","acceptedAnswer":{"@type":"Answer","text":"हाँ। न वॉटरमार्क, न अकाउंट, न आख़िर में पेमेंट।"}},{"@type":"Question","name":"मेरी फ़ोटो कहाँ जाती है?","acceptedAnswer":{"@type":"Answer","text":"कहीं नहीं। चेहरे की जाँच और बैकग्राउंड, दोनों ब्राउज़र के अंदर होते हैं।"}},{"@type":"Question","name":"सही साइज़ में कैसे प्रिंट करूँ?","acceptedAnswer":{"@type":"Answer","text":"100% (असली साइज़) पर प्रिंट करें, “पेज में फ़िट” नहीं। शीट पर नापने के लिए 10 mm की लाइन है।"}}]}]</script>
+<!-- the app's code looks for its models next to the page -->
+<base href="/id-photo/app/">
+</head>
+<body>
+<main>
+  <header>
+    <h1>पासपोर्ट साइज़ फ़ोटो बनाएँ</h1>
+    <p class="lead">एक फ़ोटो चुनें। उसकी जाँच होगी, सही साइज़ में कटेगी और बैकग्राउंड सादा हो जाएगा। मुफ़्त, बिना अकाउंट।</p>
+    <p class="private">🔒 सब कुछ आपके ब्राउज़र में होता है। फ़ोटो कहीं अपलोड नहीं होती।</p>
+  </header>
+  <section id="idSheet" class="tool">
+    <div class="sheet">
+      <div id="idPickStep">
+        <label class="id-label" for="idCountry" data-i18n="idChoose">दस्तावेज़, देश या साइज़</label>
+        <select id="idCountry" class="id-select"></select>
+        <p id="idSpec" class="id-spec"></p>
+        <ul class="id-tips">
+          <li data-i18n="idTip1">सादी दीवार के सामने खड़े हों, चेहरा खिड़की की ओर</li>
+          <li data-i18n="idTip2">सीधे कैमरे में देखें, सामान्य चेहरा, मुँह बंद</li>
+          <li data-i18n="idTip3">चश्मा, टोपी या चेहरे पर बाल नहीं</li>
+          <li data-i18n="idTip4">सिर के ऊपर जगह छोड़ें और कंधे दिखें</li>
+        </ul>
+        <button id="idTake" class="big-btn" data-i18n="idTake">फ़ोटो लें</button>
+        <button id="idChoose" class="ghost-btn" data-i18n="idChooseBtn">फ़ोटो चुनें</button>
+        <p class="id-note" data-i18n="idNote">Lumivo फ़ोटो जाँचकर सही साइज़ में करता है, पर दफ़्तर ज़्यादा सख़्त हो सकते हैं। जहाँ आवेदन कर रहे हैं, वहाँ के नियम देख लें।</p>
+      </div>
+      
+      <p class="first" id="firstNote">पहली फ़ोटो में कुछ सेकंड ज़्यादा लगते हैं, क्योंकि टूल लोड होता है (लगभग 8 MB)।</p>
+      <div id="idResultStep" hidden>
+        <p id="idVerdict" class="id-verdict"></p>
+        <div class="id-preview-wrap"><canvas id="idPreview"></canvas></div>
+        <label class="id-guides"><input type="checkbox" id="idGuides"> <span data-i18n="idGuides">सिर के साइज़ की लाइनें दिखाएँ</span> · <span id="idSizeNote"></span></label>
+        <ul id="idChecks" class="id-checks"></ul>
+        <button id="idSave" class="big-btn" data-i18n="idSave">फ़ोटो सेव करें</button>
+        <div id="idPrintBox" class="id-print" hidden>
+          <h3 data-i18n="idPrintTitle">प्रिंट</h3>
+          <div class="id-grid">
+            <label><span data-i18n="idPaper">कागज़</span><select id="idPaper" class="id-select"></select></label>
+            <label><span data-i18n="idCopies">कॉपी</span><select id="idCopies" class="id-select"></select></label>
+            <label><span data-i18n="idExtra">शीट पर यह भी</span><select id="idExtra" class="id-select"></select></label>
+            <label><span data-i18n="idDpi">क्वालिटी</span><select id="idDpi" class="id-select"></select></label>
+          </div>
+          <p id="idFit" class="id-fit"></p>
+          <button id="idPrint" class="big-btn" data-i18n="idPrint">प्रिंट करें</button>
+          <div class="id-row">
+            <button id="idSavePdf" class="ghost-btn" data-i18n="idSavePdf">PDF सेव करें</button>
+            <button id="idSaveSheet" class="ghost-btn" data-i18n="idSaveSheet">इमेज के रूप में सेव करें</button>
+          </div>
+          <p class="id-note" data-i18n="idPrintNote">&quot;पेज में फ़िट करें&quot; नहीं, 100% (असली साइज़) पर प्रिंट करें। शीट पर 10 mm की लाइन बताती है कि साइज़ सही आया।</p>
+        </div>
+        <button id="idRetake" class="link-btn" data-i18n="idRetake">दूसरी फ़ोटो लें</button>
+      </div>
+    
+    </div>
+  </section>
+  <section>
+    <h2>कैसे बनाएँ</h2>
+    <ol><li>अपना देश या दस्तावेज़ चुनें।</li><li>सादी दीवार के आगे, खिड़की की ओर मुँह करके फ़ोटो लें या पहले से मौजूद फ़ोटो चुनें।</li><li>जाँच देखें: सिर सीधा, आँखें खुली, रोशनी बराबर, जगह काफ़ी।</li><li>फ़ोटो डाउनलोड करें या 10 × 15 cm या A4 शीट प्रिंट करें।</li></ol>
+  </section>
+  <section class="app">
+    <img src="icon.png" alt="" width="72" height="72">
+    <div><h2>फ़ोन पर और आसान</h2><p>Android के लिए Lumivo में भी यही टूल है। बिना इंटरनेट चलता है, कैमरा खोलता है और फ़ोन से सीधे प्रिंट करता है। मुफ़्त।</p><a class="play" href="https://play.google.com/store/apps/details?id=com.onyuss.lumivo&amp;referrer=utm_source%3Did-photo-web%26utm_medium%3Dweb%26utm_campaign%3Dhi">Google Play पर Lumivo</a></div>
+  </section>
+  <section>
+    <h2>सवाल</h2>
+    <details><summary>क्या मेरी फ़ोटो मंज़ूर होगी?</summary><p>यह सिर्फ़ वह दफ़्तर बता सकता है। टूल नामंज़ूरी की सबसे आम वजहें जाँचता है, पर कुछ दफ़्तर स्टूडियो या नई फ़ोटो माँगते हैं और कुछ देश बदला हुआ बैकग्राउंड नहीं मानते। पहले नियम देख लें।</p></details>
+    <details><summary>क्या यह सच में मुफ़्त है?</summary><p>हाँ। न वॉटरमार्क, न अकाउंट, न आख़िर में पेमेंट।</p></details>
+    <details><summary>मेरी फ़ोटो कहाँ जाती है?</summary><p>कहीं नहीं। चेहरे की जाँच और बैकग्राउंड, दोनों ब्राउज़र के अंदर होते हैं।</p></details>
+    <details><summary>सही साइज़ में कैसे प्रिंट करूँ?</summary><p>100% (असली साइज़) पर प्रिंट करें, “पेज में फ़िट” नहीं। शीट पर नापने के लिए 10 mm की लाइन है।</p></details>
+  </section>
+  <section>
+    <h2>देश के हिसाब से फ़ोटो साइज़</h2>
+    <p>जहाँ मिले वहाँ आधिकारिक पेज से, बाक़ी प्रकाशित साइज़ चार्ट से लिए गए हैं। नियम बदलते हैं, इसलिए जहाँ आवेदन कर रहे हैं वहाँ भी जाँच लें।</p>
+    <div class="table"><table><thead><tr><th>देश</th><th>फ़ोटो</th><th>सिर की ऊँचाई</th></tr></thead><tbody>
+<tr><td>अर्जेंटीना</td><td>40 × 40 mm</td><td>25–30 mm</td></tr>
+<tr><td>आइसलैंड</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>आयरलैंड</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>इंडोनेशिया</td><td>40 × 60 mm</td><td>32–38 mm</td></tr>
+<tr><td>इक्वाडोर</td><td>50 × 50 mm</td><td>30–38 mm</td></tr>
+<tr><td>इज़राइल</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>इटली</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>एस्टोनिया</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>ऑस्ट्रिया</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>ऑस्ट्रेलिया</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>क़तर</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>कनाडा</td><td>50 × 70 mm</td><td>31–36 mm</td></tr>
+<tr><td>केन्या</td><td>50 × 50 mm</td><td>30–38 mm</td></tr>
+<tr><td>कोलंबिया</td><td>40 × 50 mm</td><td>25–35 mm</td></tr>
+<tr><td>क्रोएशिया</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>चिली</td><td>40 × 50 mm</td><td>30–36 mm</td></tr>
+<tr><td>चीन</td><td>33 × 48 mm</td><td>28–33 mm</td></tr>
+<tr><td>चेकिया</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>जर्मनी</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>जापान</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>जॉर्डन</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>डेनमार्क</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>तुर्किये</td><td>50 × 60 mm</td><td>32–36 mm</td></tr>
+<tr><td>थाईलैंड</td><td>35 × 45 mm</td><td>28–33 mm</td></tr>
+<tr><td>दक्षिण अफ़्रीका</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>दक्षिण कोरिया</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>नाइजीरिया</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>नीदरलैंड</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>नॉर्वे</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>न्यूज़ीलैंड</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>पाकिस्तान</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>पुर्तगाल</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>पेरू</td><td>35 × 45 mm</td><td>28–35 mm</td></tr>
+<tr><td>पोलैंड</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>फ़िनलैंड</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>फ़िलिपींस</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>फ़्रांस</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>बांग्लादेश</td><td>45 × 55 mm</td><td>30–36 mm</td></tr>
+<tr><td>बुल्गारिया</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>बेल्जियम</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>ब्राज़ील</td><td>50 × 70 mm</td><td>36–44 mm</td></tr>
+<tr><td>भारत</td><td>2 × 2 in (51 × 51 mm)</td><td>25–35 mm</td></tr>
+<tr><td>मलेशिया</td><td>35 × 50 mm</td><td>28–33 mm</td></tr>
+<tr><td>माल्टा</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>मिस्र</td><td>40 × 60 mm</td><td>32–38 mm</td></tr>
+<tr><td>मैक्सिको</td><td>35 × 45 mm</td><td>25–35 mm</td></tr>
+<tr><td>मोरक्को</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>यूक्रेन</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>यूनाइटेड किंगडम</td><td>35 × 45 mm</td><td>29–34 mm</td></tr>
+<tr><td>यूनान</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>रूस</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>रोमानिया</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>लग्ज़मबर्ग</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>लातविया</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>लिथुआनिया</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>वियतनाम</td><td>40 × 60 mm</td><td>32–38 mm</td></tr>
+<tr><td>वेनेज़ुएला</td><td>30 × 40 mm</td><td>22–30 mm</td></tr>
+<tr><td>संयुक्त अरब अमीरात</td><td>43 × 55 mm</td><td>32–36 mm</td></tr>
+<tr><td>संयुक्त राज्य</td><td>2 × 2 in (51 × 51 mm)</td><td>25–35 mm</td></tr>
+<tr><td>सऊदी अरब</td><td>40 × 60 mm</td><td>32–36 mm</td></tr>
+<tr><td>साइप्रस</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>सिंगापुर</td><td>35 × 45 mm</td><td>25–35 mm</td></tr>
+<tr><td>स्पेन</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>स्लोवाकिया</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>स्लोवेनिया</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>स्विट्ज़रलैंड</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>स्वीडन</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>हंगरी</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+</tbody></table></div>
+  </section>
+  <footer>अन्य भाषाएँ: <a href="/id-photo/" hreflang="en">English</a> · <a href="/id-photo/tr/" hreflang="tr">Türkçe</a> · <a href="/id-photo/es/" hreflang="es">Español</a> · <a href="/id-photo/pt/" hreflang="pt">Português</a> · <a href="/id-photo/id/" hreflang="id">Indonesia</a><br><a href="/">Onyuss</a></footer>
+</main>
+<div id="idNextSheet" class="sheet-bg" hidden>
+    <div class="sheet id-next" role="dialog" aria-labelledby="idNextTitle">
+      <h2 id="idNextTitle" data-i18n="idNextTitle">सेव हो गई। कुछ और चाहिए?</h2>
+      <div id="idNextPrint" class="id-next-block">
+        <p class="id-next-label" data-i18n="idNextPrint">कई कॉपी वाली एक शीट प्रिंट करें</p>
+        <div class="id-row">
+          <button id="idNext10x15" class="ghost-btn">10 × 15 cm</button>
+          <button id="idNextA4" class="ghost-btn">A4</button>
+        </div>
+      </div>
+      <div class="id-next-block">
+        <p class="id-next-label" data-i18n="idNextOther">किसी दूसरे दस्तावेज़ के लिए भी चाहिए?</p>
+        <p class="id-next-hint" data-i18n="idNextSame">वही फ़ोटो, उस दस्तावेज़ के साइज़ में</p>
+        <div id="idNextDocs" class="id-next-docs"></div>
+      </div>
+      <div id="idNextLook" class="id-next-block" hidden>
+        <p class="id-next-label" data-i18n="idNextLook">वही फ़ोटो, नया लुक ✨</p>
+        <p class="id-next-hint" data-i18n="idNextLookHint">सिर्फ़ मज़े के लिए, दस्तावेज़ों के लिए नहीं। पहले 3 मुफ़्त।</p>
+        <div id="idNextLooks" class="id-next-looks"></div>
+      </div>
+      <button id="idNextDone" class="link-btn" data-i18n="colorDone">हो गया</button>
+    </div>
+  </div>
+
+  
+<div id="toast" class="toast" hidden role="status"></div>
+<div id="batchOverlay" class="busy" hidden><div class="spinner"></div><p id="batchProgress"></p></div>
+<script>window.ID_TEXTS = {"idChoose":"दस्तावेज़, देश या साइज़","idTip1":"सादी दीवार के सामने खड़े हों, चेहरा खिड़की की ओर","idTip2":"सीधे कैमरे में देखें, सामान्य चेहरा, मुँह बंद","idTip3":"चश्मा, टोपी या चेहरे पर बाल नहीं","idTip4":"सिर के ऊपर जगह छोड़ें और कंधे दिखें","idTake":"फ़ोटो लें","idChooseBtn":"फ़ोटो चुनें","idNote":"Lumivo फ़ोटो जाँचकर सही साइज़ में करता है, पर दफ़्तर ज़्यादा सख़्त हो सकते हैं। जहाँ आवेदन कर रहे हैं, वहाँ के नियम देख लें।","idGuides":"सिर के साइज़ की लाइनें दिखाएँ","idSave":"फ़ोटो सेव करें","idPrintTitle":"प्रिंट","idPaper":"कागज़","idCopies":"कॉपी","idExtra":"शीट पर यह भी","idDpi":"क्वालिटी","idPrint":"प्रिंट करें","idSavePdf":"PDF सेव करें","idSaveSheet":"इमेज के रूप में सेव करें","idPrintNote":"\"पेज में फ़िट करें\" नहीं, 100% (असली साइज़) पर प्रिंट करें। शीट पर 10 mm की लाइन बताती है कि साइज़ सही आया।","idRetake":"दूसरी फ़ोटो लें","idNextTitle":"सेव हो गई। कुछ और चाहिए?","idNextPrint":"कई कॉपी वाली एक शीट प्रिंट करें","idNextOther":"किसी दूसरे दस्तावेज़ के लिए भी चाहिए?","idNextSame":"वही फ़ोटो, उस दस्तावेज़ के साइज़ में","idNextLook":"वही फ़ोटो, नया लुक ✨","idNextLookHint":"सिर्फ़ मज़े के लिए, दस्तावेज़ों के लिए नहीं। पहले 3 मुफ़्त।","colorDone":"हो गया","idDocTr":"तुर्किये: पासपोर्ट, आईडी कार्ड, ड्राइविंग लाइसेंस","idDocSchengen":"शेंगेन वीज़ा","idDocUsDv":"अमेरिकी ग्रीन कार्ड लॉटरी (DV)","idChecking":"आपकी फ़ोटो जाँची जा रही है…","aiFailed":"फ़ेस डिटेक्शन शुरू नहीं हो सका। कृपया फिर से कोशिश करें।","idDocs":"दस्तावेज़","idCountries":"देश","idOtherSizes":"दूसरे साइज़","idSpecLine":"{size} · सिर {head} mm · {bg} बैकग्राउंड","idBgWhite":"सफ़ेद","idBgLight":"हल्का ग्रे","idDigitalLine":"फ़ाइल {px} px, JPEG, अधिकतम {kb} KB","idNoFace":"चेहरा नहीं मिला। अच्छी रोशनी में कैमरे की ओर देखें","idOneFace":"फ़ोटो में सिर्फ़ एक व्यक्ति हो","idLevel":"सिर एक ओर झुका है: सीधा रखें","idStraight":"चेहरा मुड़ा है: सीधे कैमरे में देखें","idChin":"ठुड्डी बहुत ऊपर या नीचे: सिर सीधा रखें","idEyes":"आँखें बंद या आधी बंद: खुली रखें","idMouth":"मुँह खुला: बंद करें, सामान्य चेहरा","idLight":"चेहरे पर रोशनी बराबर नहीं: खिड़की या लैंप की ओर मुड़ें","idSharp":"फ़ोटो धुंधली है: स्थिर रहकर फिर लें","idFits":"जगह कम: कैमरा थोड़ा दूर करें ताकि सिर और कंधे आ जाएँ","idClose":"चेहरा बहुत छोटा: थोड़ा पास आएँ","idHeadTop":"सिर का ऊपरी हिस्सा कट गया है","idVerdictFail":"यह फ़ोटो शायद मना हो जाएगी। दूसरी लें","idVerdictWarn":"चल सकती है, पर नीचे के नोट देखें","idVerdictOk":"ठीक लग रही है: सेव और प्रिंट के लिए तैयार","idSaved":"फ़ोटो डाउनलोड हो गई","idCopiesFill":"पूरा पेज भरें","idCopiesN":"{n} फ़ोटो","idDpiHigh":"600 dpi (ज़्यादा साफ़)","idExtraNone":"और कुछ नहीं","idFitTwo":"{n} फ़ोटो + दूसरे साइज़ में {m}","idFitOne":"इस शीट पर {n} फ़ोटो","idSheetSaved":"{n} फ़ोटो वाली शीट डाउनलोड हो गई","idPdfSaved":"PDF डाउनलोड हो गई","idSaveFailed":"सेव नहीं हो सका। फिर से कोशिश करें।","idOneFaceOk":"एक व्यक्ति","idLevelOk":"सिर सीधा","idStraightOk":"सीधे कैमरे में देख रहे हैं","idChinOk":"ठुड्डी सीधी","idEyesOk":"आँखें खुली","idMouthOk":"मुँह बंद","idLightOk":"चेहरे पर बराबर रोशनी","idSharpOk":"साफ़","idFitsOk":"सिर और कंधे आ रहे हैं","idCloseOk":"दूरी ठीक","idHeadTopOk":"पूरा सिर फ़ोटो में है"};</script>
+<script src="js/web.js?v=6de3230d"></script>
+<script src="js/ai.js?v=6de3230d"></script>
+<script src="js/idphoto.js?v=6de3230d"></script>
+<script>startIdTool();</script>
+</body>
+</html>

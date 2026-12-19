@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free passport &amp; ID photo maker – no upload, no sign-up</title>
+<meta name="description" content="Make a passport, visa or ID photo in your browser. Right size for 68 countries, plain background, print sheet or PDF. Free, and your photo never leaves your device.">
+<link rel="canonical" href="https://onyuss.github.io/id-photo/">
+<link rel="alternate" hreflang="en" href="https://onyuss.github.io/id-photo/">
+<link rel="alternate" hreflang="tr" href="https://onyuss.github.io/id-photo/tr/">
+<link rel="alternate" hreflang="es" href="https://onyuss.github.io/id-photo/es/">
+<link rel="alternate" hreflang="pt" href="https://onyuss.github.io/id-photo/pt/">
+<link rel="alternate" hreflang="id" href="https://onyuss.github.io/id-photo/id/">
+<link rel="alternate" hreflang="hi" href="https://onyuss.github.io/id-photo/hi/">
+<link rel="alternate" hreflang="x-default" href="https://onyuss.github.io/id-photo/">
+<meta property="og:title" content="Free passport &amp; ID photo maker – no upload, no sign-up">
+<meta property="og:description" content="Make a passport, visa or ID photo in your browser. Right size for 68 countries, plain background, print sheet or PDF. Free, and your photo never leaves your device.">
+<meta property="og:image" content="https://onyuss.github.io/id-photo/app/icon.png">
+<meta property="og:url" content="https://onyuss.github.io/id-photo/">
+<link rel="icon" href="/id-photo/app/icon.png">
+<link rel="stylesheet" href="/id-photo/app/style.css?v=6de3230d">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Passport & ID photo maker","url":"https://onyuss.github.io/id-photo/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will my photo be accepted?","acceptedAnswer":{"@type":"Answer","text":"Nobody but the office can promise that. The tool checks the most common reasons for a refusal, but some offices want a photographer or a recent photo, and some countries do not allow edited backgrounds. Check your country's rules first."}},{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No watermark, no account, no payment at the end."}},{"@type":"Question","name":"Where does my photo go?","acceptedAnswer":{"@type":"Answer","text":"Nowhere. The face check and the background run inside your browser."}},{"@type":"Question","name":"How do I print it at the right size?","acceptedAnswer":{"@type":"Answer","text":"Print at 100% (actual size), not “fit to page”. The sheet has a 10 mm line you can measure."}}]}]</script>
+<!-- the app's code looks for its models next to the page -->
+<base href="/id-photo/app/">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Passport &amp; ID photo maker</h1>
+    <p class="lead">Choose a photo. It gets checked, cropped to the right size and put on a plain background. Free, no account.</p>
+    <p class="private">🔒 Everything happens in your browser. Your photo is never uploaded.</p>
+  </header>
+  <section id="idSheet" class="tool">
+    <div class="sheet">
+      <div id="idPickStep">
+        <label class="id-label" for="idCountry" data-i18n="idChoose">Document, country or size</label>
+        <select id="idCountry" class="id-select"></select>
+        <p id="idSpec" class="id-spec"></p>
+        <ul class="id-tips">
+          <li data-i18n="idTip1">Stand in front of a plain wall, facing a window</li>
+          <li data-i18n="idTip2">Look straight at the camera, neutral face, mouth closed</li>
+          <li data-i18n="idTip3">No glasses, hat or hair over the face</li>
+          <li data-i18n="idTip4">Leave room above your head and show your shoulders</li>
+        </ul>
+        <button id="idTake" class="big-btn" data-i18n="idTake">Take a photo</button>
+        <button id="idChoose" class="ghost-btn" data-i18n="idChooseBtn">Choose a photo</button>
+        <p class="id-note" data-i18n="idNote">Lumivo checks the photo and sizes it for you, but offices can be stricter. Check the rules where you apply.</p>
+      </div>
+      
+      <p class="first" id="firstNote">The first photo takes a few seconds longer while the tool loads (about 8 MB).</p>
+      <div id="idResultStep" hidden>
+        <p id="idVerdict" class="id-verdict"></p>
+        <div class="id-preview-wrap"><canvas id="idPreview"></canvas></div>
+        <label class="id-guides"><input type="checkbox" id="idGuides"> <span data-i18n="idGuides">Show the head size lines</span> · <span id="idSizeNote"></span></label>
+        <ul id="idChecks" class="id-checks"></ul>
+        <button id="idSave" class="big-btn" data-i18n="idSave">Save photo</button>
+        <div id="idPrintBox" class="id-print" hidden>
+          <h3 data-i18n="idPrintTitle">Print</h3>
+          <div class="id-grid">
+            <label><span data-i18n="idPaper">Paper</span><select id="idPaper" class="id-select"></select></label>
+            <label><span data-i18n="idCopies">Copies</span><select id="idCopies" class="id-select"></select></label>
+            <label><span data-i18n="idExtra">Also on the sheet</span><select id="idExtra" class="id-select"></select></label>
+            <label><span data-i18n="idDpi">Quality</span><select id="idDpi" class="id-select"></select></label>
+          </div>
+          <p id="idFit" class="id-fit"></p>
+          <button id="idPrint" class="big-btn" data-i18n="idPrint">Print</button>
+          <div class="id-row">
+            <button id="idSavePdf" class="ghost-btn" data-i18n="idSavePdf">Save PDF</button>
+            <button id="idSaveSheet" class="ghost-btn" data-i18n="idSaveSheet">Save as image</button>
+          </div>
+          <p class="id-note" data-i18n="idPrintNote">Print at 100% (actual size), not &quot;fit to page&quot;. The 10 mm line on the sheet shows the size came out right.</p>
+        </div>
+        <button id="idRetake" class="link-btn" data-i18n="idRetake">Take another photo</button>
+      </div>
+    
+    </div>
+  </section>
+  <section>
+    <h2>How it works</h2>
+    <ol><li>Pick your country or document.</li><li>Take a photo by a window, in front of a plain wall, or choose one you have.</li><li>Read the checks: head straight, eyes open, even light, enough room.</li><li>Download the photo, or print a 10 × 15 cm or A4 sheet.</li></ol>
+  </section>
+  <section class="app">
+    <img src="icon.png" alt="" width="72" height="72">
+    <div><h2>Easier on your phone</h2><p>Lumivo has the same tool for Android. It works offline, opens the camera for you and prints straight from the phone. Free.</p><a class="play" href="https://play.google.com/store/apps/details?id=com.onyuss.lumivo&amp;referrer=utm_source%3Did-photo-web%26utm_medium%3Dweb%26utm_campaign%3Den">Get Lumivo on Google Play</a></div>
+  </section>
+  <section>
+    <h2>Questions</h2>
+    <details><summary>Will my photo be accepted?</summary><p>Nobody but the office can promise that. The tool checks the most common reasons for a refusal, but some offices want a photographer or a recent photo, and some countries do not allow edited backgrounds. Check your country's rules first.</p></details>
+    <details><summary>Is it really free?</summary><p>Yes. No watermark, no account, no payment at the end.</p></details>
+    <details><summary>Where does my photo go?</summary><p>Nowhere. The face check and the background run inside your browser.</p></details>
+    <details><summary>How do I print it at the right size?</summary><p>Print at 100% (actual size), not “fit to page”. The sheet has a 10 mm line you can measure.</p></details>
+  </section>
+  <section>
+    <h2>Photo sizes by country</h2>
+    <p>Taken from official pages where we found them, otherwise from published size charts. Rules change, so check with the office you are applying to.</p>
+    <div class="table"><table><thead><tr><th>Country</th><th>Photo</th><th>Head height</th></tr></thead><tbody>
+<tr><td>Argentina</td><td>40 × 40 mm</td><td>25–30 mm</td></tr>
+<tr><td>Australia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Austria</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Bangladesh</td><td>45 × 55 mm</td><td>30–36 mm</td></tr>
+<tr><td>Belgium</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Brazil</td><td>50 × 70 mm</td><td>36–44 mm</td></tr>
+<tr><td>Bulgaria</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Canada</td><td>50 × 70 mm</td><td>31–36 mm</td></tr>
+<tr><td>Chile</td><td>40 × 50 mm</td><td>30–36 mm</td></tr>
+<tr><td>China</td><td>33 × 48 mm</td><td>28–33 mm</td></tr>
+<tr><td>Colombia</td><td>40 × 50 mm</td><td>25–35 mm</td></tr>
+<tr><td>Croatia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Cyprus</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Czechia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Denmark</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Ecuador</td><td>50 × 50 mm</td><td>30–38 mm</td></tr>
+<tr><td>Egypt</td><td>40 × 60 mm</td><td>32–38 mm</td></tr>
+<tr><td>Estonia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Finland</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>France</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Germany</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Greece</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Hungary</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Iceland</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>India</td><td>2 × 2 in (51 × 51 mm)</td><td>25–35 mm</td></tr>
+<tr><td>Indonesia</td><td>40 × 60 mm</td><td>32–38 mm</td></tr>
+<tr><td>Ireland</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Israel</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Italy</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Japan</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Jordan</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Kenya</td><td>50 × 50 mm</td><td>30–38 mm</td></tr>
+<tr><td>Latvia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Lithuania</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Luxembourg</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Malaysia</td><td>35 × 50 mm</td><td>28–33 mm</td></tr>
+<tr><td>Malta</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Mexico</td><td>35 × 45 mm</td><td>25–35 mm</td></tr>
+<tr><td>Morocco</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Netherlands</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>New Zealand</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Nigeria</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Norway</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Pakistan</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Peru</td><td>35 × 45 mm</td><td>28–35 mm</td></tr>
+<tr><td>Philippines</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Poland</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Portugal</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Qatar</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Romania</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Russia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Saudi Arabia</td><td>40 × 60 mm</td><td>32–36 mm</td></tr>
+<tr><td>Singapore</td><td>35 × 45 mm</td><td>25–35 mm</td></tr>
+<tr><td>Slovakia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Slovenia</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>South Africa</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>South Korea</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Spain</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Sweden</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Switzerland</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>Thailand</td><td>35 × 45 mm</td><td>28–33 mm</td></tr>
+<tr><td>Türkiye</td><td>50 × 60 mm</td><td>32–36 mm</td></tr>
+<tr><td>Ukraine</td><td>35 × 45 mm</td><td>32–36 mm</td></tr>
+<tr><td>United Arab Emirates</td><td>43 × 55 mm</td><td>32–36 mm</td></tr>
+<tr><td>United Kingdom</td><td>35 × 45 mm</td><td>29–34 mm</td></tr>
+<tr><td>United States</td><td>2 × 2 in (51 × 51 mm)</td><td>25–35 mm</td></tr>
+<tr><td>Venezuela</td><td>30 × 40 mm</td><td>22–30 mm</td></tr>
+<tr><td>Vietnam</td><td>40 × 60 mm</td><td>32–38 mm</td></tr>
+</tbody></table></div>
+  </section>
+  <footer>Other languages: <a href="/id-photo/tr/" hreflang="tr">Türkçe</a> · <a href="/id-photo/es/" hreflang="es">Español</a> · <a href="/id-photo/pt/" hreflang="pt">Português</a> · <a href="/id-photo/id/" hreflang="id">Indonesia</a> · <a href="/id-photo/hi/" hreflang="hi">हिन्दी</a><br><a href="/">Onyuss</a></footer>
+</main>
+<div id="idNextSheet" class="sheet-bg" hidden>
+    <div class="sheet id-next" role="dialog" aria-labelledby="idNextTitle">
+      <h2 id="idNextTitle" data-i18n="idNextTitle">Saved. Need anything else?</h2>
+      <div id="idNextPrint" class="id-next-block">
+        <p class="id-next-label" data-i18n="idNextPrint">Print a sheet of copies</p>
+        <div class="id-row">
+          <button id="idNext10x15" class="ghost-btn">10 × 15 cm</button>
+          <button id="idNextA4" class="ghost-btn">A4</button>
+        </div>
+      </div>
+      <div class="id-next-block">
+        <p class="id-next-label" data-i18n="idNextOther">Need it for another document?</p>
+        <p class="id-next-hint" data-i18n="idNextSame">Same photo, made to that size</p>
+        <div id="idNextDocs" class="id-next-docs"></div>
+      </div>
+      <div id="idNextLook" class="id-next-block" hidden>
+        <p class="id-next-label" data-i18n="idNextLook">Same photo, new look ✨</p>
+        <p class="id-next-hint" data-i18n="idNextLookHint">Just for fun, not for documents. First 3 are free.</p>
+        <div id="idNextLooks" class="id-next-looks"></div>
+      </div>
+      <button id="idNextDone" class="link-btn" data-i18n="colorDone">Done</button>
+    </div>
+  </div>
+
+  
+<div id="toast" class="toast" hidden role="status"></div>
+<div id="batchOverlay" class="busy" hidden><div class="spinner"></div><p id="batchProgress"></p></div>
+<script>window.ID_TEXTS = {"idChoose":"Document, country or size","idTip1":"Stand in front of a plain wall, facing a window","idTip2":"Look straight at the camera, neutral face, mouth closed","idTip3":"No glasses, hat or hair over the face","idTip4":"Leave room above your head and show your shoulders","idTake":"Take a photo","idChooseBtn":"Choose a photo","idNote":"Lumivo checks the photo and sizes it for you, but offices can be stricter. Check the rules where you apply.","idGuides":"Show the head size lines","idSave":"Save photo","idPrintTitle":"Print","idPaper":"Paper","idCopies":"Copies","idExtra":"Also on the sheet","idDpi":"Quality","idPrint":"Print","idSavePdf":"Save PDF","idSaveSheet":"Save as image","idPrintNote":"Print at 100% (actual size), not \"fit to page\". The 10 mm line on the sheet shows the size came out right.","idRetake":"Take another photo","idNextTitle":"Saved. Need anything else?","idNextPrint":"Print a sheet of copies","idNextOther":"Need it for another document?","idNextSame":"Same photo, made to that size","idNextLook":"Same photo, new look ✨","idNextLookHint":"Just for fun, not for documents. First 3 are free.","colorDone":"Done","idDocTr":"Türkiye: passport, ID card, driving licence","idDocSchengen":"Schengen visa","idDocUsDv":"US green card lottery (DV)","idChecking":"Checking your photo…","aiFailed":"Could not start face detection. Please try again.","idDocs":"Documents","idCountries":"Countries","idOtherSizes":"Other sizes","idSpecLine":"{size} · head {head} mm · {bg} background","idBgWhite":"white","idBgLight":"light grey","idDigitalLine":"file {px} px, JPEG, max {kb} KB","idNoFace":"No face found. Face the camera in good light","idOneFace":"Only one person may be in the photo","idLevel":"Head tilted to the side: hold it straight","idStraight":"Face turned: look straight at the camera","idChin":"Chin too high or too low: keep your head level","idEyes":"Eyes closed or half closed: keep them open","idMouth":"Mouth open: close it, neutral expression","idLight":"Uneven light on the face: face a window or a lamp","idSharp":"The photo is blurry: hold still and try again","idFits":"Not enough room: hold the camera farther so your head and shoulders fit","idClose":"Face too small: come a little closer","idHeadTop":"The top of your head is cut off","idVerdictFail":"This photo will likely be refused. Take another one","idVerdictWarn":"Usable, but check the notes below","idVerdictOk":"Looks good: ready to save and print","idSaved":"Photo downloaded","idCopiesFill":"Fill the page","idCopiesN":"{n} photos","idDpiHigh":"600 dpi (sharper)","idExtraNone":"Nothing else","idFitTwo":"{n} photos + {m} in the second size","idFitOne":"{n} photos on this sheet","idSheetSaved":"Print sheet with {n} photos downloaded","idPdfSaved":"PDF downloaded","idSaveFailed":"Could not save. Please try again.","idOneFaceOk":"One person","idLevelOk":"Head level","idStraightOk":"Looking straight at the camera","idChinOk":"Chin level","idEyesOk":"Eyes open","idMouthOk":"Mouth closed","idLightOk":"Even light on the face","idSharpOk":"Sharp","idFitsOk":"Head and shoulders fit","idCloseOk":"Good distance","idHeadTopOk":"Whole head in the photo"};</script>
+<script src="js/web.js?v=6de3230d"></script>
+<script src="js/ai.js?v=6de3230d"></script>
+<script src="js/idphoto.js?v=6de3230d"></script>
+<script>startIdTool();</script>
+</body>
+</html>
